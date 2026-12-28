@@ -1,0 +1,1775 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[hmargin=1.07in,top=1.05in,bottom=1.02in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{HTML}{075A62}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Stationarity and closed projections on H(omega two)}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UB}{\mathrm{UB}}
+\newcommand{\NS}{\mathrm{NS}_{\omega_1}}
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\MM}{\mathsf{MM}^{++}}
+\newcommand{\MA}{\mathsf{MA}_{\omega_1}}
+\newcommand{\Pmax}{\mathbb P_{\mathrm{max}}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\pclass}{\Gamma}
+\newcommand{\cl}[1]{\mathsf{CP}(#1)}
+\newcommand{\codes}{\mathcal C}
+\newcommand{\ga}{g_a}
+\newcommand{\itp}{\operatorname{It}}
+\newcommand{\FamA}{\mathcal A}
+\newcommand{\base}{\mathsf{W}}
+\newcommand{\smallH}{H_{\omega_2}}
+\newcommand{\modelH}{\mathcal H}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\im}{\mathbin{''}}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1.}\enspace}
+\newcommand{\All}{\operatorname{AllStat}}
+\newcommand{\Bad}{\operatorname{Bad}}
+\newcommand{\Lin}{\mathcal L_0}
+\newcommand{\Lf}{\mathcal L_{\mathrm{one}}}
+\newcommand{\Ll}{\mathcal L_{\mathrm{list}}}
+\newcommand{\Lc}{\mathcal L_{\mathrm{ctbl}}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\Str}{\mathfrak H}
+\newcommand{\Kp}{\Gamma_K}
+\newcommand{\proj}{\operatorname{pr}}
+\title[Stationarity and closed projections]{Stationarity and closed projections on $H_{\omega_2}$}
+\date{December 28, 2026 \quad$\cdot$\quad Research manuscript}
+\subjclass[2020]{03E35, 03E50, 03E55, 03C10}
+\keywords{Stationarity, existential closure, model companions, generic absoluteness, Sealing}
+\begin{document}
+\begin{abstract}
+How much information about stationarity is needed to make existential
+closure a viable axiom for $H_{\omega_2}$? Under a proper class of Woodin
+cardinals, a predicate for individual stationary sets does not suffice,
+even with arbitrary predicates on reals. Testing countable families
+still fails. A single predicate for families of size at most $\aleph_1$
+suffices in a precise relative sense. It generates the least system of
+open tests in which one elementary club search has a closed domain
+and witness projections are open. For sets of reals in a base $K=L(S)$
+containing all reals, closedness of the corresponding projections is
+equivalent to existential closure, model completeness and a canonical
+genericity condition. This gives an argument for the principle
+independent of cardinal arithmetic. We construct a non-elementary
+embedding into an ultrapower. It gives relative counterexamples to
+the model companion implications in two theorems of Viale in their
+specified first-order languages.
+\end{abstract}
+\maketitle
+
+\section{Which observations should count?}
+
+Suppose we are given a family $F$ of subsets of $\omega_1$. Can we
+choose one member and a closed unbounded set disjoint from it?
+A proposed solution can be verified by bounded quantifiers. To rule out a solution we have to
+know that \emph{every} member is stationary. If we are allowed to
+certify stationarity one set at a time, can ingenuity reduce the
+whole problem to finitely many such certificates, perhaps involving
+auxiliary sets of our choice?
+
+This question tests a proposal for foundations. Fix the information
+that may be checked directly, and admit every existential solution
+consistent with those observations and the universal laws of the
+structure. This is the familiar model-theoretic demand of existential
+closure. Its content depends on which facts an embedding must respect.
+The club example determines a necessary choice of observations before
+one considers the continuum problem.
+
+Work in ZFC. Put $H=\smallH$, $\HC=H_{\omega_1}$ and
+$\modelH=(H,\in,\omega_1,\NS)$, with a constant for $\omega_1$ and
+a unary predicate for the nonstationary subsets of $\omega_1$.
+Write $\R=2^\omega$, freely using real codes. A \emph{test} is a formula
+\[
+        O(t)\ \equiv\ \exists u\,\theta(t,u,c)
+        \qquad(c\in\HC),
+\]
+evaluated in $\modelH$. Tuples are allowed. Every quantifier of
+$\theta$ is bounded by a set. Occurrences of the ideal predicate,
+including negative ones, are permitted inside bounded quantifiers.
+No predicate for an arbitrary set of reals is allowed in a test.
+The test sets form a basis on each $H^n$ since they are closed under
+finite intersection. We use this basis separately in each arity.
+
+\begin{defn}[Closed projections]\label{def:cp}
+For a collection $\pclass$ of sets of reals, $\cl{\pclass}$ asserts
+that for every test $R(t,r)$ and $B\in\pclass$ the set
+\begin{equation}\label{eq:proj}
+             S_{R,B}=\{t\in H^n:\exists r\in B\ R(t,r)\}
+\end{equation}
+is closed in this topology. Equivalently, if $t\notin S_{R,B}$,
+some test $O$ holds at $t$ and $O\cap S_{R,B}=\varnothing$.
+\end{defn}
+
+Each projection is already open, since we can name an individual
+real. In positive terms, if a solution can be found at some input
+passing each given finite list of tests true of $t$, then $t$ itself
+has a solution. This is a local maximality requirement. Witnesses
+for different lists need not agree. A test is a finite formula, although
+checking one may involve $\aleph_1$ objects. We take $\pclass=\UB$,
+the universally Baire sets, or consider
+$\pclass_0=\PP(\R)\cap L(\R)$. Universal Baireness supplies a canonical
+reading of a set of candidate answers when forcing adds new reals.
+
+\subsection*{Results}
+Write $\base$ for the existence of a proper class of Woodin cardinals.
+For the main application take $K=L(S)$ with its whole transitive
+base, containing all reals, and put $\Kp=\PP(\R)\cap K$.
+The main signatures have symbols for pure bounded formulas, $\omega_1$,
+and the real predicates in $\Kp$. The subscripts below indicate the
+stationarity information. Constants for $\HC$ are harmless here
+(Section~\ref{sec:syntax}).
+
+\begin{thm}[Summary]\label{th:summary}
+Assume $\base$.
+\begin{enumerate}
+\item With a unary predicate for $\NS$ alone as stationarity
+information, the structure on $H$ is not existentially closed for its
+own universal theory. This holds even with arbitrary additional
+predicates on real tuples. The same conclusion holds if one adds a
+test for countable sequences of stationary sets.
+\item Add instead the single unary predicate
+$\All(F)$ saying that $F$ is a family of stationary subsets of
+$\omega_1$. The following three conditions are equivalent.
+\[
+\begin{split}
+&\cl{\Kp},\\
+&\text{existential closure of the actual structure for its universal theory},\\
+&\text{model completeness of its first-order theory}.
+\end{split}
+\]
+They are also equivalent to the condition on canonical $\Pmax$
+filters in Theorem~\ref{th:character}.
+\item For $K=L(\R)$ the principle is equivalent to Woodin's $(*)$.
+For $K=L(\UB)$ with $\Kp=\UB$ it is equivalent to the family
+of bounded forcing axioms in Theorem~\ref{th:main}.
+\end{enumerate}
+\end{thm}
+
+The negative and positive results concern first-order existential
+formulas with quantifier-free matrices in specified signatures.
+A bounded quantifier over an ideal predicate has real mathematical
+content here. Model completeness always means that \emph{all}
+embeddings between models of the theory are elementary, including
+embeddings into structures with nonstandard integers.
+
+Corollary~\ref{cor:negative} exhibits the failure on a single
+existential formula with one parameter. Theorem~\ref{th:conflict}
+applies it to Theorem 5.6 of \cite{Viale} and Theorem 9.12 of
+\cite{Bourbaki}. In the respective backgrounds one can have the
+positive forcing axiom and still embed $H$ into an ultrapower in
+which a stationary family acquires a nonstationary member.
+Proposition~\ref{prop:psi} separates the consistency test in the
+second theorem from truth in $H$.
+
+Two consequences indicate the scope of the positive result. With ordinary
+Sealing and a supercompact, existential closure for abstract first-order
+extensions agrees with reflection from actual SSP forcing extensions
+(Corollary~\ref{cor:actual}). Here SSP means preserving $\omega_1$ and
+its old stationary subsets. Moreover CP can fail after a ccc forcing
+that leaves all cardinals and both $2^{\aleph_0}$ and $2^{\aleph_1}$
+unchanged (Proposition~\ref{prop:control}).
+
+Sections~\ref{sec:syntax}--\ref{sec:bound} prove the minimality and
+separation statements. Sections~\ref{sec:fil}--\ref{sec:companion}
+give the positive result and the application to Sealing.
+The cardinal consequences and a proof audit appear in the appendices.
+The use of the family-model comparison is conditional and confined to
+Section~\ref{sec:lift}.
+
+
+\section{Existential closure and the least topology}\label{sec:syntax}
+
+Let $\Lin$ have membership, a constant for $\omega_1$, constants
+for each member of $\HC$, and relation symbols for all bounded
+membership formulas. Add the real predicates in $\Gamma$ (false
+off the reals) and the single ideal predicate $\NS$ to get
+$\Lf(\Gamma)$. Let $\Lc(\Gamma)$ expand this by a predicate for
+$\omega$-sequences of stationary sets. Let $\Ll(\Gamma)$ expand
+$\Lf(\Gamma)$ by $\All$, where $\All(F)$ means that every member
+of $F$ is a stationary subset of $\omega_1$. This includes the
+empty family. Write $\Str_\Gamma$ for the last structure on $H$.
+Here existential means a finite existential prefix followed by a
+quantifier-free matrix.
+
+For $\Gamma=\Kp$ every singleton of a real is a predicate.
+Each countable parameter has an existential singleton definition
+by exhibiting the transitive collapse of a pointed real code.
+Embeddings between models of the complete theory preserve these
+unique solutions. Hence the countable constants can be omitted in
+the model completeness results.
+
+\begin{lem}[Normal form]\label{lem:nf}
+In ZFC tests are exactly the existential relations of
+$\Ll(\varnothing)$. One positive $\All$ atom and pure bounded
+checks suffice. Suppose $\Gamma$ contains $\R$ and is closed under
+finite Boolean operations and coding finite products, including
+coordinate inverse images and tagged unions. Then the projections
+\eqref{eq:proj} are exactly the existential relations of $\Str_\Gamma$.
+\end{lem}
+\begin{proof}
+Take a transitive set $D\in H$ containing all arguments, witnesses
+and $\omega_1$ as elements. Partition the subsets of $\omega_1$
+in $D$ into $P$ and $Q$. Supply a function assigning to each $x\in Q$
+a club disjoint from $x$, and require $\All(P)$. The table contains
+at most $\aleph_1$ clubs and fits in $H$. Throughout the bounded
+formula replace $\NS(x)$ by $x\in Q$. Conversely $\All$ and its
+negation have bounded definitions using $\NS$.
+
+For a disjunct of a quantifier-free matrix, split into cases
+according to which arguments of real predicates are reals.
+Off the reals the truth values are fixed. On reals interleave the
+finite tuple into one real, combining the positive and negative
+requirements into a single member of $\Gamma$. Combine alternatives
+with a tag. The remaining checks are tests. The reverse inclusion
+follows from the first assertion.
+\end{proof}
+
+\begin{prop}[Minimality]\label{prop:min}
+In ZFC the test topologies are the coarsest system of topologies
+on finite powers of $H$ with the following properties.
+\begin{enumerate}
+\item Pure bounded relations with the indicated constants are open.
+\item Coordinate substitutions are continuous and coordinate
+projections are open.
+\item The domain of this pure search is closed.
+\[
+       \Bad(F)\ \equiv\
+       \exists x\in F\,\exists C\
+       (x\subseteq\omega_1\ \land\
+       C\text{ is club in }\omega_1\ \land\ C\cap x=\varnothing).
+\]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+On valid families the complement of $\Bad$ is $\All$.
+Validity is pure bounded. Thus $\All$ is open in any such system.
+The positive normal form, finite intersections and open projections
+give every test. The test topologies themselves meet the requirements.
+Even on malformed families the complement of $\Bad$ has a bounded
+definition using $\NS$.
+\end{proof}
+
+\begin{prop}[Diagram criterion]\label{prop:ec}
+In ZFC, for $\Gamma$ as in Lemma~\ref{lem:nf},
+$\cl{\Gamma}$ holds exactly when $\Str_\Gamma$ is existentially
+closed among models of $U_\Gamma=\Th_\forall(\Str_\Gamma)$.
+Model completeness of $\Th(\Str_\Gamma)$ implies $\cl{\Gamma}$.
+\end{prop}
+\begin{proof}
+Existential closure asks that embeddings into models of $U_\Gamma$
+reflect existential formulas with parameters. Every such target
+embeds into a model of $\Th(\Str_\Gamma)$ by the diagram lemma,
+so it suffices to consider the latter targets.
+
+Assume closed projections. If an existential formula fails at $t$,
+write it as \eqref{eq:proj}. A test $O(t)$ separates $t$ from all
+its solutions. The universal sentence forbidding simultaneous
+witnesses holds in every target. The embedding preserves the
+witnesses for $O(t)$, so failure persists.
+
+Conversely let a search fail at $t$. Add its assertion at the named
+tuple to the atomic and negated atomic diagram of $\Str_\Gamma$ and
+the complete theory. Existential closure makes this inconsistent.
+By compactness a finite diagram fragment suffices. Quantify its
+auxiliary names existentially, retaining $t$ as variables and
+the small constants. This gives a neighborhood disjoint from success.
+For each real-predicate literal on actual reals, require equality
+of its arguments with their actual countable values. For an argument
+off the reals impose this pure bounded fact. Thus a test without
+real predicates suffices. Repeated coordinates are handled by
+equalities. The last implication follows from the diagram lemma.
+\end{proof}
+
+This is the standard diagram argument \cite[Section 2]{Viale}.
+The certificate of incompatibility is finite, although an entry
+may describe an uncountable object.
+
+
+\section{Realizing open sets}
+
+We use the amenable-ideal presentation of $\Pmax$ in
+\cite[Definition 2.2 and footnote 10]{AS}. Write
+$p=(M_p,\in,I_p,a_p)$ for a condition. The model is countable
+and transitive, satisfies the specified fragment of set theory and
+$\MA$, and carries an amenable normal uniform ideal and a distinguished
+subset of its $\omega_1$. The pair is generically iterable. The mark
+satisfies $\omega_1^{M_p}=\omega_1^{L[a_p,x]}$ internally for some
+real $x$. A stronger condition $q<p$ contains $p$ and witnesses
+an iteration of $p$ to its own $\omega_1$, with final mark $a_q$
+and final ideal the restriction of $I_q$. We use $\leq$ for the
+reflexive order.
+
+\step{A common class of inputs}
+Fix the canonical pairing of $\omega_1^2$ with $\omega_1$ obtained
+by ordering pairs first by their maximum and then lexicographically.
+Each proper initial segment is countable. Its graph can be supplied
+as a witness, checked by bounded tests for an order isomorphism.
+Use iterated pairings to read a subset $a$ of $\omega_1$ in tracks.
+On track zero require that for every $\xi<\omega_1$ the $\xi$th
+row codes a well-order of a subset of $\omega$ of order type $\xi$.
+Let $\codes$ be the resulting class of codes. Other tracks are free.
+Membership in $\codes$ is a test, using a table of isomorphisms.
+These checks are absolute upwards between transitive structures with
+the same $\omega_1$ when the witnesses are present. Moreover
+\[
+       a\in\codes\quad\Longrightarrow\quad\omega_1^{L[a]}=\omega_1.
+\]
+Indeed the pairing is absolute by its ordinal construction and the
+rows exhibit the countability of every smaller ordinal in $L[a]$.
+Call $p$ normalized if its model verifies this track requirement
+for $a_p$. Every strengthening of a normalized condition is normalized
+by the witnessing iteration and upwards absoluteness.
+
+\begin{lem}[Realization]\label{lem:realization}
+Under $\base$, suppose a test $O(t,c)$ holds in $\modelH$,
+with $c\in\HC$ and $t$ a finite tuple in $H$. There is a normalized
+condition $p$ with $c\in\HC^{M_p}$ and an internal tuple $\bar t$ such that
+\[
+       (M_p,\in,\omega_1^{M_p},I_p)\models O(\bar t,c).
+\]
+If a coordinate of $t$ belongs to $\codes$, we can require that its
+internal counterpart be the mark. We can take $I_p\in M_p$, $M_p\models\mathrm{ZFC}$ and two disjoint
+$I_p$-positive sets in $M_p$.
+\end{lem}
+\begin{proof}
+Require the code test for the prescribed coordinate, or adjoin
+an arbitrary code. We only need precipitousness in an auxiliary
+extension.
+
+Pass by stationary-set-preserving (SSP) forcing to a world
+with precipitous $\NS$ and $\MA$. For example, collapse a Woodin
+$\delta$ by $\operatorname{Coll}(\omega_1,{<}\delta)$ to obtain
+presaturation, hence precipitousness, and then force $\MA$ by a
+ccc iteration. The preservation theorem of Kakuda and Magidor
+applies to the second step \cite[Facts 23 and 24 and the proof of
+Lemma 18]{Larson}. To see that the generated ideal in
+\cite[Theorem 1]{Kakuda} is exactly the new nonstationary ideal,
+take a name for a club. Below any condition forcing clubness, for
+each $\xi<\omega_1$ the possible values of its next point above
+$\xi$ are countable by the ccc. The club of limit ordinals closed
+under a function bounding these values is a ground club forced to
+be contained in the named one. One can also first force saturation by SSP forcing
+as in \cite[proof of Theorem 2.16]{AS} and use only precipitousness
+thereafter. SSP preserves $\omega_1$ and old stationary subsets.
+Old clubs persist as well. Thus the old test witnesses still work,
+including all bounded occurrences of the ideal.
+
+In the extension choose a large inaccessible $\kappa$ and a measurable
+$\lambda>\kappa$, available by $\base$. Choose $\theta>\lambda$ a further measurable, so $H_\theta=V_\theta$
+models ZFC with unboundedly many inaccessibles, Larson's $T_1$.
+Take a countable $X\prec H_\theta$ containing
+both cardinals, a normal measure on $\lambda$, a bijection
+$\kappa\to V_\kappa$, the ideal, the relevant objects, witnesses,
+a partition into two stationary sets and enumerations of the small
+parameters. The segment $V_\kappa$ contains the marked data and
+correctly computes precipitousness and $\MA$. The collapse of
+$X\cap V_\kappa$ with the collapsed ideal is generically iterable
+by \cite[Lemmas 4 and 6 and the argument following Lemma 6]{Larson}.
+
+Here are details for that application. Enlarge $X$ using the
+values of functions in $X$ with domain $\lambda$ at a seed in
+all measure-one sets in $X$. The elementary enlargement contains
+a new ordinal above every member of $X\cap\lambda$ and below
+$\lambda$. Functions into $\kappa$ take values already in $X$ at
+the seed by completeness and elementarity. Using the bijection and
+replacing values outside $V_\kappa$ by a default, this leaves
+$X\cap V_\kappa$ unchanged. Repeat continuously for $\omega_1$ steps.
+The transitive collapse of the union has height above $\omega_1$,
+and its rank segment at the collapsed $\kappa$ is the original
+countable collapse. By internal inaccessibility the segment is closed under
+$\omega_1$-sequences in the larger collapse, and the two share
+the ideal and $\PP(\PP(\omega_1))$. Precipitousness in the larger collapse
+gives well-foundedness up to each countable length by Lemma 6
+there, and Lemma 4 transfers it to the segment. Ill-foundedness at
+the final limit would already occur at a countable stage.
+The rows give the internal mark requirement.
+
+The existence of such a countable condition is projective in codes
+for the countable parameters. Satisfaction has a real table, and
+failure of iterability is detected by a countable putative
+iteration with an ill-founded stage \cite[Section 2]{AS}.
+The assertion does not name $t$. Absoluteness on $\HC$
+\cite[Lemma 2.9 and Theorem 2.10]{AS} brings it back to the ground.
+\end{proof}
+
+\begin{lem}[Realizing a condition]\label{lem:iterate}
+Every condition $p$ has a generic iteration of length $\omega_1+1$ with
+final transitive model $M^*$, $\omega_1^{M^*}=\omega_1$ and
+$I^*=\NS\cap M^*$. We may prescribe a positive set for the first
+generic. An internal test true at the mark with parameters
+internally hereditarily countable in $M_p$ holds at the final mark in $\modelH$.
+It also holds internally at the mark of every stronger condition.
+For other input tuples the same holds at their images.
+\end{lem}
+\begin{proof}
+We recall the bookkeeping of \cite[Lemma 11]{Larson}.
+Partition $\omega_1$ into stationary sets $E_{\alpha n}$
+for $\alpha<\omega_1$, $n<\omega$. At stage $\alpha$ list the
+positive sets of that stage as $b_{\alpha n}$. At stage $\beta>0$
+with critical ordinal $\kappa_\beta=\omega_1^{M_\beta}$ in
+$E_{\alpha n}$, if $\alpha\leq\beta$, choose the generic ultrafilter
+to contain the image of $b_{\alpha n}$. There is at most one demand.
+Countability supplies the generic, and iterability gives well-founded
+models. The critical ordinals increase continuously to $\omega_1$.
+
+Every positive set in the limit comes from some $b_{\alpha n}$ and
+contains the intersection of $E_{\alpha n}$ with a tail of this club
+of critical ordinals, by the normal ultrapower seed calculation.
+Every ideal set misses a tail of the club. This proves the ideal
+identity, leaving the initial choice free. The final model has
+hereditary size at most $\aleph_1$. Iteration fixes internally
+hereditarily countable objects. Thus for such parameters the assertion
+about tests follows by elementarity and bounded absoluteness with
+the correct ideal. The same argument applies to the iteration
+witnessing a strengthening.
+\end{proof}
+
+
+\section{How many stationary sets must be tested?}\label{sec:bound}
+
+Call a test of width at most $\mu$ an existential search with
+pure bounded checks and a displayed sequence of $\mu$ stationary
+subsets of $\omega_1$ among its witnesses. Use a fixed finite
+length, $\omega$, or $\omega_1$ for $\mu$. Pad with $\omega_1$
+when necessary. The witnessing sequence can be chosen as part of
+the search. It may have no apparent relation to the input.
+
+\begin{thm}[Separation]\label{th:width}
+Assume $\base$. Let $\mu<\nu$ be cardinals at most $\aleph_1$,
+and suppose $S=(S_i:i<\nu)$ consists of pairwise disjoint stationary
+subsets of $\omega_1$. For $\nu=1$ require the sole member to be
+co-stationary. Every test of width at most $\mu$ true at $S$ is true
+at a sequence of disjoint subsets of $\omega_1$ with at least one
+nonstationary member. The same holds for finite conjunctions of
+such tests when the total number of required stationary sets is
+less than $\nu$.
+\end{thm}
+\begin{proof}
+Include validity, disjointness and stationarity of every $S_i$
+in the realization step only. Include co-stationarity in the
+exceptional case. Lemma~\ref{lem:realization} gives a countable
+model $M$ with its internal ideal $I\in M$, the sequence
+$(s_i:i<\bar\nu)$ and the list $(T_j:j<\mu)$ of positive sets
+certifying the given test. Here $\bar\nu$ is the internal length.
+The sequence of positive sets to preserve is finite or countable
+\emph{in} $M$. Each $T_j$ is contained modulo $I$ in at most one
+$s_i$, by disjointness. Working in $M$, choose an $i$ outside
+these at most $\mu$ exceptions. Thus
+\[
+        T_j\setminus s_i\notin I\quad(j<\mu),
+        \qquad \omega_1^M\setminus s_i\notin I.
+\]
+Internal counting is essential when $\nu=\aleph_1$, since the
+entire model is externally countable.
+
+Iterate to $\omega_1$, always including the current image of
+the complement of $s_i$ in the generic. For each $j$ reserve a
+stationary set $E_j$ of critical ordinals, pairwise disjoint.
+When the current critical ordinal lies in $E_j$, require the
+image of $T_j\setminus s_i$ instead. This meets the complement
+requirement too. Countability and iterability suffice at each step.
+By the ultrapower seed computation the final image of $s_i$ misses
+the club of critical ordinals. Every listed $T_j$ has final image
+containing that club intersected with $E_j$. There are no new
+indices in the finite or countable list. The image of the
+pure bounded matrix remains true by transitivity, with all small
+parameters fixed. These are exactly the facts needed for the test.
+We make no assertion of full final ideal correctness in this
+iteration.
+\end{proof}
+
+For $\mu=0$ and $\nu=1$ compare L\"ucke, Schindler and Schlicht
+\cite[Lemma 4.11]{LSS}. The extra requirement here is simultaneous
+preservation of arbitrary auxiliary positive sets. For each $k<\omega$
+the example with $k+1$ stationary pieces defeats a budget of $k$.
+With no fixed finite budget use a disjoint countable family. With
+countable budgets use an $\omega_1$-sequence. Such families exist by
+stationary splitting.
+
+
+\subsection*{An independent proof by restriction}
+For stationary $B\subseteq\omega_1$ write $H[B]$ for the same
+structure with positivity interpreted by
+\[
+     P_B(T)\ \longleftrightarrow\ T\cap B\text{ is stationary}.
+\]
+Thus the ideal predicate holds just on subsets $T$ of $\omega_1$
+with $\neg P_B(T)$. Evaluate any list predicate entry by entry
+using $P_B$. All pure symbols and all real predicates keep their
+interpretations. Write $H$ for the ordinary structure when the
+signature is understood.
+
+\begin{lem}[Restriction]\label{lem:rest}
+Assume $\base$. Every parameter-free existential sentence true in
+$H[B]$ is true in $H$ in each of $\Lf(\Gamma)$, $\Lc(\Gamma)$ and
+$\Ll(\Gamma)$, allowing arbitrary predicates on finite real tuples
+and pure functions with bounded graphs. Named parameters in $\HC$
+are allowed. This also holds for tests in the sense of Section~1
+with the indicated relative ideal.
+\end{lem}
+
+\begin{proof}
+Force with countable closed bounded subsets of $B$ ordered by
+end extension, allowing the empty condition. The union of the generic
+filter is club in $\omega_1$ and contained in $B$. Indeed conditions
+with maximum above any prescribed ordinal are dense, and any such
+condition determines the union up to its maximum.
+
+Here is the preservation calculation. If $T\cap B$ is stationary,
+take a countable $X\prec H_\theta$ containing the data, an initial
+condition $p$ and a name for a club, with
+$\delta=X\cap\omega_1\in T\cap B$. We can include any
+prescribed countable sequence of dense open sets. In $X$ construct
+successive end extensions below $p$ meeting the dense sets of $X$,
+with maxima cofinal in $\delta$. At step $n$ also decide a member
+of the named club between the $n$th bound of a fixed cofinal sequence
+and $\delta$. This is possible by elementarity, using the individual
+bounds in $X$. Cap the union by $\delta$. The result is a condition
+below all the chosen conditions forcing $\delta$ into the club.
+Taking $T=\omega_1$ and omitting the club demands gives countable
+distributivity, hence preservation of $\omega_1$. Conversely an old
+club missing $T\cap B$ intersects the generic club in a club missing
+$T$. Consequently in the extension $W$, for each old $T\subseteq\omega_1$,
+\begin{equation}\label{eq:cut}
+    W\models T\text{ is stationary}\quad\Longleftrightarrow\quad
+    V\models P_B(T).
+\end{equation}
+This forcing may destroy old stationary sets.
+
+The old $H$ is contained in $H_{\omega_2}^W$ by hereditary size.
+Equation~\eqref{eq:cut} gives an embedding of the restricted
+structure in the extension in the pure and ideal vocabulary,
+including the list predicates. For an old family the members are
+exactly its old members. Invalidity of a list is absolute.
+For a finite diagram involving arbitrary predicates on real tuples,
+replace function terms by their values with graph equations. For
+each real argument name its actual value by a countable constant.
+Off-domain arguments can be certified by bounded checks. Thus the
+finitely many predicate signs are recovered on every realization
+of the resulting pure and ideal diagram, without assigning any
+meaning to a new real in an arbitrary predicate.
+
+Apply universal invariance, Proposition~\ref{prop:univ} below, in
+the language without the extra real predicates. Its proof uses
+Section~3 and is independent of this lemma. Use
+Lemma~\ref{lem:nf} for bounded ideal matrices and the translation
+of valid countable lists by their ranges. A false list test is
+witnessed by invalidity or by a bad entry. Existential sentences
+transfer from the extension back to $H$. Only the named small
+parameters are fixed. In particular the input family and the
+stationary set $B$ are never used as uncountable constants.
+\end{proof}
+
+In the unary vocabulary the generic invariance input can also be
+taken directly from \cite[Theorem 4.1]{Viale}. That theorem concerns
+the universal theory of $V$. The size-$\aleph_1$ hull argument in
+Proposition~\ref{prop:univ} passes between $V$ and $H$ in each
+world. Countable constants used to freeze real values can be
+eliminated by real codes and singleton predicates. Neither model
+companionship assertion under examination is needed.
+
+\begin{proof}[Second proof of Theorem~\ref{th:width}]
+Fix witnesses and let $(T_j:j<\mu)$ be all the positive requirements.
+Set $B_i=\omega_1\setminus S_i$. Each $B_i$ is stationary, by the
+extra assumption when $\nu=1$. A positive $T$ can lose positivity
+for at most one $i$. Indeed for $i\ne k$,
+\[
+    T=(T\cap B_i)\cup(T\cap B_k).
+\]
+Choose $i$ outside the union of the exceptional sets for all $T_j$.
+The input passes in $H[B_i]$, where $S_i$ is in the relative ideal.
+Apply Lemma~\ref{lem:rest} to the assertion that \emph{some}
+valid disjoint input passes and has a bad entry. Length and
+disjointness are pure bounded checks. The index is existentially
+quantified. The same calculation applies to the concatenation of
+the auxiliary lists of finitely many tests.
+\end{proof}
+
+\begin{cor}[An embedding into an ultrapower]\label{cor:negative}
+Assume $\base$. In both $\Lf(\Gamma)$ and $\Lc(\Gamma)$ for
+any predicates on finite real tuples, there is a first-order
+embedding of $H$ into an ultrapower of itself which fails to reflect
+\begin{equation}\label{eq:bad}
+                 \Bad(F)\ \equiv\ \exists y\,(y\in F\land\NS(y)).
+\end{equation}
+Consequently $H$ fails existential closure for its universal theory
+and its complete theory fails model completeness. The conclusions
+hold with the pure functions of Lemma~\ref{lem:rest} and with any
+of the countable constants omitted.
+\end{cor}
+
+\begin{proof}
+Let $F=\{S_i:i<\nu\}$ be a disjoint stationary family, with
+$\nu=\omega$ for the unary language and $\nu=\omega_1$ for the
+countable one. Here $F$ is the set of entries. In the ground
+structure $\Bad(F)$ fails. Fix finitely many signed atomic facts
+of the diagram, using labels for elements of $H$. Function graphs
+and inequalities are included. In each relation instance only
+finitely many, respectively countably many, sets are tested for
+stationarity. This includes a false list test, since all the signs
+of its entries can be retained. For every $i$ outside a finite,
+respectively countable, exception set the facts persist in $H[B_i]$
+by the counting argument. In that structure add the two facts
+$S_i\in F$ and $\NS(S_i)$. Treat all labels as variables,
+including the label for $F$. Lemma~\ref{lem:rest} realizes the
+resulting finite conjunction in $H$.
+
+For clarity, let $d$ range over finite sets of atomic instances,
+each with its actual sign. Choose realizations $f_d$ in $H$ as
+above and extend each assignment arbitrarily to the other labels.
+Take an ultrafilter $U$ containing all cones $\{d:d\supseteq d_0\}$.
+Then
+\[
+                e(x)=[d\mapsto f_d(x)]_U
+\]
+is an embedding by the cones for equality, functions and relations.
+Every $f_d(F)$ has a bad member. Thus by \L o\'s's theorem
+$\Bad(e(F))$ holds in the ultrapower, a model of the same complete
+theory. Each $e(S_i)$ is still stationary there. The bad member
+lies outside the pointwise image of $F$.
+\end{proof}
+
+There is also a direct witness in a model of the universal theory.
+Take an ultrafilter on $\nu$ extending the cofinite or cocountable
+filter, respectively. The diagonal map into the ultraproduct of
+the $H[B_i]$ is an embedding by the same exception calculation.
+The class of $i\mapsto S_i$ witnesses~\eqref{eq:bad}. Each factor
+models the universal theory by Lemma~\ref{lem:rest}. No countable
+completeness of the ultrafilter is involved.
+
+\subsection*{The two model companion assertions}\label{sec:viale}
+The order in which symbols are introduced matters. We use the
+versions identified in the bibliography.
+\begin{enumerate}
+\item In \cite[Notation 3.1.1]{Viale} the bounded formulas are in
+membership. The constants for $\varnothing,\omega$ and the ten
+G\"odel operations have pure bounded graphs.
+Notation 4.3.1 then adjoins a constant for $\omega_1$ and one
+unary relation $\NS$. Theorem 5.6 uses the union of this signature
+and $\FamA^V$. Footnote 49 interprets a set of $k$-tuples of reals
+as a $k$-ary relation. These symbols are all covered by
+Corollary~\ref{cor:negative}. The convention about pure
+$\Delta_1$ formulas in Remark 5.4 also causes no difficulty.
+For each of their two signs use the pure existential definition
+valid in $H$ and put its witnesses in the finite diagram.
+\item In \cite[Definitions 7.1--7.2, Section 9.3 and Theorem 9.12]{Bourbaki}
+the same pure expansion precedes the addition of $\aleph_1$,
+$\NS$ and the universally Baire predicates. The structure whose
+theory is proposed as companion has domain $H_{\aleph_2}$.
+The surrounding class theory supplies the ambient semantics.
+The listed signature on this domain has no class variable or
+relation for simultaneous stationarity. Section 9.3 explicitly
+requires a quantifier-free matrix for a $\Pi_2$ sentence.
+\end{enumerate}
+In both cases model completeness is necessary for companionship
+\cite[Definition 2.3.1 and Lemma 2.3.2]{Viale}. In Definition 2.3.1 each model of $T$ must be existentially
+closed among models of $T_\forall$. The source and
+target of Corollary~\ref{cor:negative} even satisfy the same
+complete theory, so all first-order axioms interpreting the symbols
+hold in both. A possible convention restricting embeddings to
+generic extensions would give a different question.
+
+\begin{thm}[Relative counterexamples]\label{th:conflict}
+In the indicated signatures the following implications fail
+under the respective backgrounds given in the proof.
+\begin{enumerate}
+\item In \cite[Theorem 5.6]{Viale}, clause (1) does not imply
+clause (2).
+\item In \cite[Theorem 9.12]{Bourbaki}, the first clause in its
+$\UB$-$\mathsf{BMM}^{++}$ formulation does not imply the
+model companion clause. This also applies to the stated variant
+using the Chang model.
+\end{enumerate}
+More precisely, in \emph{every} model of the standing hypotheses
+and the respective positive clause, the model companion clause is
+false. The following constructions address coexistence of the
+hypotheses and the positive clause.
+\end{thm}
+
+\begin{proof}
+The last general assertion follows from Corollary~\ref{cor:negative}
+since the standing hypotheses give $\base$. In the Chang model
+variant a proper class of supercompacts suffices for this purpose.
+Here and below we work relative to the displayed backgrounds,
+without a consistency assertion in ZFC alone.
+
+\step{Theorem 5.6}
+Start with two supercompacts, $\base$, and a formula giving
+$\mathsf{MAX}(\FamA)$ in the sense of \cite[Definition 5.2]{Viale},
+with all reals in the corresponding $L(\FamA)$ in the extensions
+used. The latter holds, for instance, for the Chang model example
+below. Force $\MM$ at the smaller supercompact by the standard
+forcing of size that cardinal \cite{FMS,W}. The larger supercompact
+survives by small forcing, as does the proper class of Woodins
+above. The three requirements of $\mathsf{MAX}$ apply to all
+further generic extensions, including pairs of successive ones.
+Thus the formula is still generically tame. Evaluate it anew in
+the $\MM$ world, writing $\FamA$ for its extension there.
+
+In this world $\NS$ is saturated and hence precipitous.
+By constructible closure $\PP(\R)\cap L(\FamA)=\FamA$.
+Allow finite real powers by coding. This gives closure under
+complements and projections. The sets are universally Baire and
+their projection identities are respected in generic extensions
+by \cite[Theorem 2.10]{AS}. Thus the pointclass is productive and
+is the pointclass of its own $L(\FamA,\R)=L(\FamA)$. Fix a mark
+as in Convention 2.4 of \cite{AS}, for example a member of
+$\codes$. Theorem 2.12 there gives a $\Pmax$ filter generic over
+$L(\FamA)$, in particular meeting the dense sets required in
+\cite[Definition 5.5]{Viale}. This proves $(*)$-$\FamA$.
+The model companion fails even with precipitousness.
+
+For a calibration of the starting hypothesis, the example
+in \cite[item (i) after Definition 5.2]{Viale}
+takes $\FamA=\PP(2^\omega)^{L(\mathrm{Ord}^\omega)}$ under class
+many Woodin limits of Woodins. With two supercompacts one can use
+that example if one invokes the stated generic tameness result.
+The argument with $\mathsf{MAX}$ as a hypothesis uses no derivation
+of the indiscernibles clause from ordinary Sealing.
+
+\step{Theorem 9.12}
+Start with a proper class of supercompacts and precisely
+\cite[Definition 9.13]{Bourbaki}. Besides $\base$, this assumes
+model completeness of the theory of
+\[
+       \bigl(\PP(\HC)^{L(\UB)},\HC,\in_{\Delta_0}\bigr)
+\]
+and preservation of that theory in every set-generic extension.
+Consequently the same definition holds after any further set
+forcing, by composing forcings and using completeness of the
+original theory. Force $\MM$ at one supercompact. A proper class
+of supercompacts remains and $\NS$ is precipitous. By
+\cite[Definition 9.7 and Theorem 9.8]{Bourbaki} we have
+$\UB$-$\mathsf{BMM}^{++}$. This verifies the first clause in
+the form needed here. Its comparison is with actual SSP extensions.
+The embedding in Corollary~\ref{cor:negative} is an abstract
+first-order embedding.
+
+The separate consistency assertion quoted as
+\cite[Theorem 9.14]{Bourbaki} would supply the starting Sealing
+hypothesis by making one supercompact countable while leaving
+the higher tail intact. We keep this input explicit. The argument
+does not identify Definition 9.13 with ordinary Sealing.
+For the final, Sealing-free variant of Theorem 9.12, start
+just with class many supercompacts and force $\MM$ as above.
+The predicates from $L(\mathrm{Ord}^\omega)$ are universally
+Baire under this background as stated immediately after
+\cite[Theorem 9.11]{Bourbaki}. Restriction of
+$\UB$-$\mathsf{BMM}^{++}$ to those predicates gives the positive
+clause and the same embedding contradicts the companion clause.
+\end{proof}
+
+\begin{prop}[The consistency clause of Theorem 9.12]\label{prop:psi}
+In the unary signature of \cite[Theorem 9.12]{Bourbaki} under
+$\base$, there is a $\Pi_2$ sentence $\psi$ false in $H$ but
+consistent with the Boolean combinations of existential sentences
+true in $V$.
+\end{prop}
+\begin{proof}
+Let $D(s)$ be the pure bounded check that $s$ is a function
+on $\omega$ with pairwise disjoint values contained in $\omega_1$,
+and $R(s,y)$ the pure bounded check that $y$ is a value.
+Both are named relations, using the standard coding of ordered
+pairs. Take
+\[
+    \psi=\forall s\,\exists y\,
+        \bigl(\neg D(s)\lor(R(s,y)\land\NS(y))\bigr).
+\]
+Stationary splitting refutes it in $H$.
+
+Write $T=\Th(H)$. Each $M\models T$ embeds into an $N\models T$
+where every old valid $s$ has a bad value. Use compactness with
+the atomic and negated atomic diagram of $M$ and the indicated
+witness demands. For a finite part add the validity checks for
+the finitely many specified sequences and realize the finite
+diagram in $H$ by elementary equivalence, with labels treated as
+variables. Treat the demands successively. Retain any bad value
+already found by adding its witness and the two atomic facts.
+For a sequence whose entries are all stationary use the finite
+diagram argument of Corollary~\ref{cor:negative} with its values
+as the disjoint family. Require $R(s,y)$ and $\NS(y)$ in the
+restriction, then realize the enlarged finite diagram back in $H$.
+All previous witness facts are retained. This proves finite
+satisfiability.
+
+Iterate these embeddings through $\omega$ stages, using isomorphic
+copies to form an increasing chain. In the union every valid
+sequence has a bad value by the next stage, since validity is an
+atom. The union agrees with $H$ on existential sentences, as any
+finite tuple witnessing one is already present at a stage and
+quantifier-free truth is preserved in both directions. By the hull
+argument of Proposition~\ref{prop:univ}, $H$ and $V$ agree on these
+sentences. Hence the union gives the required consistency.
+\end{proof}
+
+The sentence in Proposition~\ref{prop:psi} is false also in every
+actual forcing extension by the same splitting theorem there.
+It gives no counterexample to the separate forcing comparison
+in the last clause. The model-theoretic and forcing comparisons
+must be distinguished.
+
+\step{The complexity issue}
+In \cite[Section 5.4.1, p.~48]{Viale} the passage to a universal
+formula involves a hypothesis of correctness of the final ideal
+of an iteration. In ordinary set-theoretic notation it is natural
+to check the ideal on all subsets of $\omega_1$ in a displayed
+model by a bounded quantifier. But the atomic predicate for a
+pure bounded formula does not license this use of $\NS$ in its
+matrix. Indeed in the models above even the special bounded
+condition $\forall y\in F\,\neg\NS(y)$ has no existential
+equivalent modulo $\Th(H)$, by~\eqref{eq:bad} and preservation
+of existential formulas under embeddings. This identifies a
+complexity problem with the proposed argument. The counterexample
+itself uses only the signatures and conclusions.
+
+If one names bounded formulas in the expanded language containing
+the ideal, Lemma~\ref{lem:nf} explains the resulting existential
+expressiveness. The predicate $\All$ already blocks the embedding
+above. The results concern the printed signatures. They leave
+intact the forcing argument in \cite[proof of Theorem 2.12]{AS}
+and make no claim about an intended convention beyond the printed
+definitions.
+
+\section{Canonical filters from closed projections}\label{sec:fil}
+
+Let $K=L(S)$ be a transitive constructible inner model with all reals.
+The notation includes the whole transitive base of the parameter.
+Put $\pclass_K=\PP(\R)\cap K$ and $N_K=L(S,\PP(\omega_1)^V)$.
+The forcing $\Pmax$ is the same in $K$ and $V$, since its conditions
+and order are projective in countable codes. We first work with a
+single universe. All subsets of $\omega_1$ used as inputs are ambient.
+
+For $a\in\codes$ write
+\[
+ \ga=\{p\in\Pmax:\itp(p,a)\},
+\]
+where $\itp$ asserts the existence of a generic iteration of $p$
+through $\omega_1$ having final mark $a$ and final ideal equal to
+the restriction of $\NS$. This is the filter candidate of
+\cite[Convention 2.4]{AS}.
+
+\step{Complexity of the test}
+For a fixed condition $p$, $\itp(p,a)$ is a test in $a$.
+When a real $r$ is provided from a set of genuine condition codes,
+we may recover $p$ by exhibiting a collapse map and use the same
+test. There is no test here for full iterability of a variable
+condition. That restriction is imposed on the real codes separately.
+To verify the iteration, supply the sequence of transitive models,
+ideals, generic filters and maps. For each step check meeting the
+dense sets of the model, the ultrapower via the table of representatives
+and equality modulo the filter, and at limits check commuting maps
+and coverage by their ranges. Satisfaction tables for set structures
+can be supplied with bounded recursion checks, including a table of
+finite tuples closed under appending. All these objects have
+hereditary size at most $\aleph_1$. Final ideal correctness is
+a bounded test over the last model using the ambient ideal predicate.
+Here one can collect all positive arguments into a single family
+and give clubs for all remaining subsets of $\omega_1$, as in
+Lemma~\ref{lem:nf}. Compare
+\cite[proof of Theorem 2.12]{AS}.
+
+\begin{thm}\label{th:character}
+Assume $\base$. The following are equivalent.
+\begin{enumerate}
+\item $\cl{\pclass_K}$ holds.
+\item For every $a\in\codes$, $\ga$ is a $\Pmax$-generic filter over
+$K$, the union of its marks is $a$, and
+$\PP(\omega_1)^V\subseteq K[\ga]$.
+\end{enumerate}
+Under these conditions $K[\ga]=N_K$ for every $a\in\codes$.
+Moreover every relation on finite tuples of $H$ defined over $N_K$
+by a fixed formula with parameters in $K$ is a projection of the form
+\eqref{eq:proj} with $B\in\pclass_K$. It and its complement are open.
+\end{thm}
+
+\begin{proof}
+\step{Meeting dense sets}
+Assume (1). For $D\in K$ dense in $\Pmax$, let $B_D$ be the set
+of reals coding conditions in $D$. It belongs to $\pclass_K$.
+Consequently
+\[
+ U_D=\{a\in\codes:\exists p\in D\ \itp(p,a)\}
+\]
+is closed relative to $\codes$. It is dense there. Indeed, given
+a test at a code, realize it at the mark of $q$ by
+Lemma~\ref{lem:realization}. Choose $p\leq q$ in $D$. The test
+holds at the mark of $p$ and survives a correct iteration of $p$
+by Lemma~\ref{lem:iterate}. This gives a point of $U_D$ in the
+specified open set. Hence every $\ga$ meets $D$.
+
+\step{The filter property}
+Fix $p,q\in\ga$. The set of codes $b\in\codes$ for which
+$g_b$ contains a common strengthening of $p,q$ is relatively closed.
+Use the set of real codes of common strengthenings, which belongs
+to $K$. Given any test $O$ true of $a$, apply
+Lemma~\ref{lem:realization} at the mark to
+\[
+               O(a)\wedge\itp(p,a)\wedge\itp(q,a).
+\]
+Include real codes and enumerations for both conditions.
+The collapse fixes the named $p,q$ and their enumerations. The resulting condition $s$ is stronger than $p$ and $q$ by the
+definition of the order. Iterate $s$ correctly. Its final mark $b$
+passes $O$ and $s\in g_b$. Thus $a$ belongs to the closed set in
+question, proving directedness.
+
+For upward closure let $p\in\ga$ and $p<q$. The set of $b$ with
+$\itp(q,b)$ is relatively closed by taking $B=\R$ and naming $q$.
+As above realize $O(a)\wedge\itp(p,a)$ in a condition $s$ which
+also contains $q$ and an enumeration of its transitive closure.
+Then $s<p<q$, so the order gives an internal witnessing iteration
+of $q$ in $s$. Under a correct full iteration of $s$ the parameter
+$q$ is fixed. The image of this witness gives $\itp(q,b)$ at the
+final mark $b$ passing $O$. Closedness gives $q\in\ga$. This
+argument only uses countability inside the deliberately chosen $s$.
+
+\step{Reading the mark}
+For each $\xi<\omega_1$ use the set of reals coding conditions
+$p$ with $\omega_1^{M_p}>\xi$. This set belongs to $K$ and its
+associated projection is dense in $\codes$ by realization with a
+countable code for $\xi$, followed by iteration of the realizing
+condition itself. Closedness gives such conditions in $\ga$ for
+every $\xi$. Each $a_p$ is the restriction of $a$ to
+$\omega_1^{M_p}$ by the critical point of the witnessing iteration.
+Thus $a=\bigcup_{p\in\ga} a_p\in L(\R)[\ga]$.
+
+\step{Covering the subsets of $\omega_1$}
+From track zero of $a$ take the $\omega_1$ distinct row reals and
+their almost-disjoint family of initial segments. The family belongs
+to $L[a]$. By Proposition~\ref{prop:coding} in Appendix~\ref{app:real} every subset of $\omega_1$
+is coded by a real with respect to this fixed family. This proves
+the stronger inclusion
+\[
+     \PP(\omega_1)^V\subseteq L(\R,a)\subseteq L(\R)[\ga]\subseteq K[\ga].
+\]
+In particular (2) holds.
+
+\step{The common extension}
+Assume (2). In a transitive ZF model use the description of $H$
+by transitive closures admitting injections into $\omega_1$.
+Every inner model containing all reals and all subsets of $\omega_1$
+computes this structure correctly. Code a pointed well-founded
+extensional relation on a subset of $\omega_1$ by a subset of
+$\omega_1$, then collapse it. Every ambient object of $H$ has such
+a code. The ideal is correct because all clubs are present.
+Thus $N_K$ computes $\ga$ from $a$ by the displayed definition.
+Conversely $K[\ga]$ contains the actual powerset as a set by Power
+Set. Minimality in the two directions yields $N_K=K[\ga]$.
+
+\step{Recovering a local explanation}
+A code $a\in\codes$ can carry any fixed finite tuple $t$ of members
+of $H$ on its spare tracks. Use the pointed relations just described.
+The assertion $\operatorname{Dec}(a,t)$ is a test by exhibiting the
+collapse maps, transitive ranges and distinguished points. It is
+functional by uniqueness of the collapse. Every tuple has a code.
+Use the canonical name $\dot a$ for the union of the generic marks.
+
+Fix a formula $\varphi(t,y)$ and $y\in K$. In $K$ form the set
+$B_{\varphi,y}$ of reals coding conditions $p$ with
+\[
+ p\forces_{\Pmax}
+       \exists t\bigl(\operatorname{Dec}(\dot a,t)\wedge
+                                      \varphi(t,\check y)\bigr).
+\]
+This set of reals lies in $\pclass_K$. By the forcing theorem,
+\begin{align*}
+ N_K\models\varphi(t,y)
+ \quad\Longleftrightarrow\quad
+ &\exists r\in B_{\varphi,y}\ \exists a\in\codes\
+   \exists p\ \bigl(r\text{ codes }p\\[-2pt]
+ &\hspace{48pt}\wedge\operatorname{Dec}(a,t)\wedge\itp(p,a)\bigr).
+\end{align*}
+For the forward direction choose any code of $t$ and a condition
+in its generic filter forcing the displayed statement. For the
+reverse direction evaluate that condition using the indicated
+filter and uniqueness of decoding. All quantifiers after the
+real choice form a test. Apply the same argument to the negation.
+
+In particular, for a search \eqref{eq:proj} with $B\in K$ use
+$\varphi$ expressing that search over the correctly computed
+$\modelH$ with $B$ as parameter. The complement is open, proving
+(1). This last implication from (2) uses no preparation hypothesis.
+\end{proof}
+
+\section{Which languages can be model complete?}\label{sec:complete}
+
+Consider expansions of $\Lin$ with all real predicates in $\Kp$.
+Allow additional relations provided each and its complement are
+existentially definable in $\Ll(\Kp)$ on the actual $H$. This
+includes the weaker languages studied above. The vocabulary is
+set sized. No symbols naming arbitrary individual uncountable
+objects are required.
+
+\begin{thm}[Criterion for a vocabulary]\label{th:class}
+Assume $\base$. For every such expansion $\mathcal L$, the
+$\mathcal L$-theory of $H$ is model complete if and only if
+\begin{enumerate}
+\item $\cl{\Kp}$ holds, and
+\item $\All$ has an existential definition in $\mathcal L$ on $H$.
+\end{enumerate}
+In particular a model-complete vocabulary of this kind exists
+exactly when $\cl{\Kp}$ holds. Each successful vocabulary induces
+the same open sets from its existential formulas.
+\end{thm}
+\begin{proof}
+Suppose the theory is model complete. By the standard test for
+model completeness every formula has an existential equivalent
+modulo the theory \cite[Section 2.3]{Viale}. The relation $\All$
+has a pure first-order definition by validity and absence of a bad
+club witness. This gives (2). The normal form now translates every
+projection to an existential $\mathcal L$-formula, using only a
+\emph{positive} occurrence of $\All$. Its complement is existential
+as well. By the restriction on extra symbols, eliminating their
+positive and negative literals gives an existential
+$\Ll(\Kp)$-formula. Its extension is open by Lemma~\ref{lem:nf}.
+This proves (1).
+
+Conversely every $\mathcal L$-formula translates over $N_K$,
+relativizing quantifiers to its correctly computed $H$ and
+using the finitely many required parameters from $K$.
+Theorem~\ref{th:character} turns the relation into one projection.
+By (2) and the same positive normal form it is existential in
+$\mathcal L$. The equivalence holds in $H$, hence belongs to its
+complete theory. This proves model completeness. All basic tests
+are then existential in $\mathcal L$ and all existential relations
+are open in the test topology. This proves the last assertion.
+\end{proof}
+
+In particular $\Ll(\Kp)$ satisfies condition (2) by definition.
+Proposition~\ref{prop:ec} and Theorem~\ref{th:class} give part (2)
+of Theorem~\ref{th:summary}. The implication from existential closure
+of one structure to model completeness of its theory is special
+here. It uses the uniform definition by the forcing relation in
+Theorem~\ref{th:character}. Compactness alone only provides a
+possibly different separating formula at each failed input.
+
+\subsection*{The independent argument for the principle}
+Start with pure bounded facts and the requirement that an auxiliary
+witness can be forgotten by projection. Insist that a family for
+which the club search fails has positive evidence of that failure.
+Proposition~\ref{prop:min} fixes the least resulting topology.
+On this basis the following additional demand has a familiar meaning
+in algebra. Whenever an extension respecting the universal laws
+contains a solution of a finite system over old data, there should
+already be a solution in the structure. By Proposition~\ref{prop:ec}
+this is precisely closed projections. By Theorem~\ref{th:class} it
+is also necessary for \emph{any} of the admitted presentations to
+support model completeness.
+
+Two choices have specific justifications. In an actual SSP
+extension an old family has exactly the same members, so one
+automatically preserves their simultaneous stationarity. Requiring
+abstract embeddings to preserve the same fact prevents the
+nonstandard-index failure of Corollary~\ref{cor:negative}.
+For the choice of candidate sets, asking to use \emph{all} real
+predicates of the sealed base $L(\UB)$ gives exactly $\UB$ under
+ordinary Sealing. Appendix~B shows why arbitrary sets of reals
+would go too far.
+
+The choice of existential closure is substantive. A person who
+only accepts comparisons with well-founded universes can object
+to diagrams with nonstandard indices. The next results identify
+what can be said using actual forcing extensions and why the
+universal laws in this argument are stable.
+
+
+\section{Forcing and the theory of the structure}\label{sec:force}
+
+\begin{lem}[Deciding sentences]\label{lem:decide}
+Under Theorem~\ref{th:character}(2) and $\base$, for any formula
+$\psi$ and $y\in K$,
+\begin{equation}\label{eq:truth}
+ N_K\models\psi(y)\quad\Longleftrightarrow\quad
+ K\models\text{every normalized }p\in\Pmax
+                         \text{ forces }\psi(\check y).
+\end{equation}
+In fact every single normalized condition decides this assertion
+correctly.
+\end{lem}
+\begin{proof}
+There is a normalized condition by realization. Each strengthening
+$q$ of one is normalized. By Lemma~\ref{lem:iterate}, $q\in g_b$
+for some $b\in\codes$. This filter is generic over $K$ and
+$K[g_b]=N_K$. No such $q$ can force the wrong answer, so density
+of decisions proves the lemma. This proof avoids a separate
+homogeneity requirement on $K$.
+\end{proof}
+
+\begin{thm}[Calibration]\label{th:main}
+Assume $\base$.
+\begin{enumerate}
+\item $\cl{\pclass_0}$ is equivalent to Woodin's $(*)$.
+If a common ground satisfies $\base$, any two set forcing extensions
+in which $\cl{\pclass_0}$ holds agree on all
+sentences of $(H,\in,\omega_1,\NS)$.
+\item If $\PP(\R)\cap L(\UB)=\UB$, then $\cl{\UB}$ is equivalent
+to $D$-$\mathsf{BMM}^{++}$ for every universally Baire $D$ in
+the sense of \cite[Definition 2.15]{AS}. In particular $\MM$
+suffices in this setting.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For (1) take $K=L(\R)$.
+By Theorem~\ref{th:character} we obtain a generic over $L(\R)$
+capturing every subset of $\omega_1$. Determinacy in $L(\R)$
+holds under the Woodin hypothesis, giving $(*)$. Conversely
+$(*)$ implies that $\ga$ is generic over $L(\R)$ for each
+$a\in\codes$ by \cite[Theorems 2.16 and 2.17]{AS}. The needed
+productivity for $\pclass_0$ follows also from projective closure
+of $\UB$ with correct generic projections, closure of $\pclass_0$
+under the operations, and $\pclass_0\subseteq\UB$ under the Woodin
+hypothesis \cite{W,ST,AS}. By Woodin's filter lemma
+\cite[Lemma 2.5 and Claim 2.6]{AS}, these filters capture every
+subset of $\omega_1$. Here $(*)$ gives $\MA$ and saturation of
+$\NS$, and the sharp is available. The union of the marks is $a$,
+since the hulls of Claim 2.6 can contain any prescribed countable
+ordinal and its enumeration. Apply Theorem~\ref{th:character}.
+
+By \eqref{eq:truth} with the formula relativized to
+$\modelH$, each sentence translates to a parameter-free sentence
+over $L(\R)$. Its truth is invariant by Woodin's generic absoluteness
+\cite{ST}. This covers arbitrary set forcing between qualifying
+worlds and also two such extensions of a common ground, by comparison
+with the same $L(\R)$ theory.
+
+For (2) take $K=L(\UB)$. The hypothesis on its sets of reals
+and productivity of $\UB$ \cite[Theorem 2.10]{AS} are precisely
+the pointclass hypotheses of \cite[Theorem 2.16]{AS}, with finite
+powers of the reals identified by coding. Thus genericity of a
+canonical $\ga$ as above implies the stated bounded forcing axioms.
+Conversely these axioms give genericity for each of the indicated
+marks. They imply $(*)$ by restriction to $\pclass_0$, so the
+same filter lemma gives capture and the union property. Apply
+Theorem~\ref{th:character}. For $\MM$ one can apply
+\cite[Theorem 2.12]{AS} directly.
+\end{proof}
+
+This proves part (3) of Theorem~\ref{th:summary}. In (2) the
+$\Sigma_1$ convention is the one used for iteration correctness
+in \cite[proof of Theorem 2.12]{AS}. No identification of set-theoretic
+$\Sigma_1$ with the existential fragment of $\Lf$ is involved.
+
+\begin{prop}[Universal invariance]\label{prop:univ}
+Assume $\base$. In the language $\Ll(\Gamma)$ for
+$\Gamma\subseteq\UB$, the universal theory of $H$ is invariant
+under arbitrary set forcing, using old symbols with their canonical
+interpretations and old countable parameters. Also $H$ and the
+universe have the same universal theory in this signature.
+\end{prop}
+\begin{proof}
+For the first assertion it suffices to compare existential sentences.
+By finite real coding as in Lemma~\ref{lem:nf}, such a sentence
+asserts that for some $r\in B$ there is a tuple satisfying a test
+with parameters $r,c$. The finite code set $B$ is universally Baire
+and coding commutes with interpretation by productivity
+\cite[Theorem 2.10]{AS}. In either world this is equivalent to the
+existence of $r\in B$ and a countable iterable condition realizing
+the test internally with $r,c$ internally hereditarily countable.
+Use Lemma~\ref{lem:realization} forward and Lemma~\ref{lem:iterate}
+backward. The latter existence assertion is first-order over
+$(\HC,\in,B)$, so it is invariant by \cite[Lemma 2.9]{AS}.
+This is a version of the countable-iteration method of
+\cite[Lemma 3.7]{LSS} and \cite[Theorem 4.1]{Viale}.
+
+For the second assertion take an existential witness in the
+universe. In a sufficiently large $H_\theta$ use an elementary
+substructure of size $\aleph_1$ containing the witnesses, the
+finitely many predicates as sets, and every ordinal at most
+$\omega_1$. Its collapse fixes each real and each subset of
+$\omega_1$ appearing as a member of the substructure. If a family
+fails $\All$, a bad entry can be taken in the substructure.
+If it satisfies $\All$, each entry surviving the collapse is
+unchanged. Invalidity of arguments is preserved by pure bounded
+checks. Thus the collapse gives witnesses in $H$. The upward
+direction follows from transitivity and correctness on all old
+arguments.
+\end{proof}
+
+An immediate consequence is that the incompatibility certified by
+a local obstruction with $B\in\UB$ persists in every forcing
+extension. Indeed, the existence of a tuple carrying witnesses for
+both sides is an existential sentence. If the extension is SSP,
+the old input continues to satisfy its obstructing test. This
+explains why no new solution at that input can appear under CP.
+
+\section{A common model companion from Sealing}\label{sec:companion}
+
+Ordinary Sealing supplies $\PP(\R)\cap L(\UB)=\UB$ in every set
+forcing extension and elementary comparisons of these bases
+transporting old universally Baire sets to their interpretations.
+We only use these clauses. The next statement concerns the fixed
+ground vocabulary. Model completeness need not survive an arbitrary
+reduct, so the restriction to old symbols requires a proof.
+
+\begin{thm}\label{th:comp}
+Assume $\base$, ordinary Sealing and a supercompact cardinal.
+Use $\Ll(\UB^V)$ with the countable constants of $V$. There is
+a single complete model companion $T^*$ of the theory of $H^V$,
+also of the theory of the universe in this language (understood
+schematically). Every set forcing extension $W$ satisfying
+$\cl{\UB^W}$ realizes $T^*$ on its $H^W$ in the old vocabulary.
+The following are equivalent.
+\begin{enumerate}
+\item $\cl{\UB^V}$.
+\item $\Str_{\UB^V}\models T^*$.
+\item $H^V$ is elementary in $H^W$ in the indicated language
+for some SSP extension $W$ satisfying $\MM$.
+\item The same elementarity holds for every SSP extension
+$W$ satisfying $\cl{\UB^W}$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+There is an SSP extension satisfying $\MM$ by the supercompact
+hypothesis \cite{FMS,ICM}, hence a qualifying world by
+Theorem~\ref{th:main}. For any qualifying $W$ take a Sealing map
+$j:K^V\to K^W$, $K=L(\UB)$. It fixes old $\HC$ by real coding.
+Translate each old sentence to a sentence about the $H$ computed
+in a $\Pmax$ extension with its named predicates given by a
+finite tuple $y\in K^V$. By Lemma~\ref{lem:decide} in $W$,
+its truth on $H^W$ is equivalent to every normalized condition in
+$K^W$ forcing that translation with parameter $j(y)$. By elementarity
+this is exactly the corresponding assertion over $K^V$.
+It defines $T^*$ in $V$. This definition is uniform in sentence
+codes since the relativized truth concerns a set structure and the
+forcing relation for its satisfaction predicate. Thus no truth
+predicate for $K^V$ is needed.
+
+For a formula with free variables use the code set $B_{\varphi,y}$
+of Section~\ref{sec:fil}, formed in $K^V$. It is universally Baire
+by Sealing. The code set needed for the proof of
+Theorem~\ref{th:character} in $W$ is exactly $j(B_{\varphi,y})$,
+by definability of the forcing relation. This is the interpretation
+of an \emph{old} symbol. The rest of the decoding formula uses only
+pure tests and $\All$. Hence every formula of the old language
+has an existential equivalent in $T^*$. This proves model completeness.
+Proposition~\ref{prop:univ} gives equality of universal theories,
+so $T^*$ is the model companion. Uniqueness is the usual model
+companion theorem. Equivalently, the two complete candidate theories
+embed models into one another in alternating chains, whose two
+elementary subsequences have the same union.
+
+If (1) holds, the ground itself qualifies, giving (2).
+Conversely (2) gives (1) by Proposition~\ref{prop:ec}.
+In an SSP extension inclusion is an embedding in the list language,
+since old families have precisely their old entries, their stationarity
+is preserved and real predicates agree on old reals. Model completeness
+now gives (2) to (4). Existence of the indicated $\MM$ extension
+gives (4) to (3), and (3) implies (2) by agreement on sentences.
+\end{proof}
+
+\begin{cor}[Abstract and actual extensions]\label{cor:actual}
+Under the hypotheses of Theorem~\ref{th:comp}, the following
+requirements on $\Str_{\UB^V}$ are equivalent.
+\begin{enumerate}
+\item Existential closure among all models of its universal theory.
+\item Reflection of existential formulas with old parameters from
+every SSP set forcing extension, reading the old predicates canonically.
+\item Such reflection from one SSP extension satisfying $\MM$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Inclusion into each indicated extension preserves the language,
+and Proposition~\ref{prop:univ} gives the same universal theory.
+Thus (1) implies (2). The supercompact gives (2) to (3).
+
+Suppose (3) and let $W$ be that extension. If an existential
+search fails at an old tuple, reflection ensures that it fails
+in $W$. In $W$ its complement has an existential definition
+in the old vocabulary by Theorem~\ref{th:comp}. Reflect a witness
+for this definition back down. The universal sentence forbidding
+simultaneous witnesses is common to the two worlds. Freeze the
+finitely many real arguments in the reflected witness as in
+Proposition~\ref{prop:ec}. The resulting test holds of the
+original tuple and rules out success in the ground. This gives
+$\cl{\UB^V}$ and hence (1).
+\end{proof}
+
+This gives a second reading of the axiom. It is enough to insist that solutions obtained while preserving all
+old stationarity facts should already exist. One can even test this
+in one SSP extension satisfying $\MM$. No general belief that arbitrary
+nonstandard structures are possible universes is needed. The remaining
+normative step is to require reflection to the present universe.
+Sealing by itself does not make that choice.
+
+
+\section{Lifting Sealing through the powerset of \texorpdfstring{$\omega_1$}{omega one}}
+
+\label{sec:lift}
+Consider two universes $V\subseteq W$ related by set forcing.
+Write $K^U=L(S^U)$ and
+\[
+             N^U=L(S^U,\PP(\omega_1)^U)\qquad(U=V,W),
+\]
+where the power set uses the first uncountable ordinal of its
+own universe. Assume both bases contain all their reals, and both
+universes satisfy $\base$ and $\cl{\pclass_{K^U}}$. Suppose we
+are given an elementary map $j:K^V\to K^W$ fixing old $\HC$.
+Class maps and their lifts are understood in the same external
+sense, or as classes in $W$ given a definition of $j$ there.
+
+\begin{thm}\label{th:lifting}
+The models $N^V,N^W$ agree on every formula with parameters from
+$K^V$ transported by $j$. Furthermore, the following are equivalent.
+\begin{enumerate}
+\item The two universes have the same $\omega_1$ and every stationary
+subset of it in $V$ remains stationary in $W$.
+\item There is an elementary lift $J:N^V\to N^W$ extending $j$
+and fixing $H^V$ pointwise.
+\end{enumerate}
+In this case the lift is unique, independent of the code used in
+its construction, and respects composition of the given maps.
+\end{thm}
+\begin{proof}
+The first assertion follows by applying $j$ to the right side of
+\eqref{eq:truth}. The assertion there uses only the forcing relation
+for a fixed formula and the internal definition of normalized
+conditions. No preservation of old stationary sets is used.
+
+Now suppose (1) holds. Fix an old $a\in\codes$. It remains a code.
+For each $p\in g_a^V$ the iteration witnessing $\itp(p,a)$
+continues to witness it in $W$. Indeed the models, maps and
+witnesses remain, all bounded checks persist, and the final ideal
+is still correct on the old last model by (1). Since $p$ is
+hereditarily countable and $j(\Pmax^V)=\Pmax^W$, we have
+\[
+                  j\im g_a^V\ \subseteq\ g_a^W.
+\]
+Theorem~\ref{th:character} supplies both generic filters and
+identifies both extensions. The usual name evaluation
+\[
+              J(\tau^{g_a^V})=j(\tau)^{g_a^W}
+\]
+is well-defined and elementary by the forcing theorem, applying
+$j$ to a condition forcing equality or deciding a formula.
+
+The lift takes the source $\omega_1$ to the target $\omega_1$ by
+elementarity and fixes all smaller ordinals. It therefore fixes every
+old subset of $\omega_1$, hence every old element of $H$ by the
+pointed codes. Conversely a lift fixing $H^V$ fixes $\omega_1$ and
+preserves stationarity by elementarity and correct computation of
+all subsets of $\omega_1$ on each side. Finally any such lift sends
+$g_a^V$ to $g_a^W$ by the definition from $a$ in the respective
+models. Every source element is a name evaluation, so this fixes
+the lift uniquely. Applying uniqueness to a composite proves the
+last assertion.
+\end{proof}
+
+\begin{cor}\label{cor:fam}
+Suppose at both endpoints that $K=L(\FamA)$ for the uB-powerset
+$\FamA$ of M\"uller and Sargsyan, that $\PP(\R)\cap K=\UB$, and
+that a Sealing embedding of these bases is given, sending each
+old universally Baire set to its interpretation. Assume $\base$
+and $\cl{\UB}$ at both endpoints. Then Theorem~\ref{th:lifting}
+applies to $L(\FamA,\PP(\omega_1))$. In particular if (1) holds,
+the old $\modelH$ is elementary in the new one, including predicates
+for old universally Baire sets read by their interpretations.
+\end{cor}
+\begin{proof}
+The base map fixes reals by discreteness of the integers and
+every old hereditarily countable object by coding. The expanded
+assertion follows by relativizing formulas in the lift, with each
+of the finitely many predicates represented by its base parameter.
+\end{proof}
+
+This corollary uses exactly the pointclass and embedding conclusions
+proposed in \cite[Theorems 1.1 and 1.2]{Eta} for
+$L(\eta^\omega,\FamA)=L(\FamA)$. They are explicit hypotheses here.
+The existence of that family comparison is not used in the preceding theorems. For the ordinary base $L(\UB)$ the analogous
+application needs only ordinary Sealing. The map in the theorem is
+unique over a \emph{specified} base map, leaving any uniqueness
+question about the base maps themselves untouched.
+
+
+\section{A test independent of the size of the continuum}\label{sec:control}
+
+\begin{prop}[Same cardinal arithmetic, different answers]\label{prop:control}
+Assume $\base$, ordinary Sealing and $\cl{\UB}$.
+There is a ccc extension with ordinary Sealing, the same cardinals
+and the same values of $2^{\aleph_0}$ and $2^{\aleph_1}$ in which even
+$\cl{\{\R\}}$ fails. The failure is witnessed by a single explicit
+almost-disjoint coding problem.
+\end{prop}
+\begin{proof}
+Force with finite partial functions $\omega_1\times\omega\to 2$.
+Let $x_\alpha$ be the coordinate Cohen reals, pairwise distinct,
+and let $z_\alpha$ consist of the integer codes of their finite
+initial segments. The family is almost disjoint.
+Fix a ground partition of $\omega_1$ into two uncountable sets
+$b$ and its complement. No real $r$ in the extension satisfies
+\[
+        \alpha\in b\quad\longleftrightarrow\quad
+                 |r\cap z_\alpha|=\aleph_0\qquad(\alpha<\omega_1).
+\]
+Otherwise choose a condition forcing this and a nice name for $r$
+with countable support. Choose $\alpha\in b$ and $\beta\notin b$
+outside the supports of both. Their transposition fixes the condition,
+the real name and the check name for $b$. It interchanges the
+two named sets of initial segments. Thus the same condition
+forces opposite answers for one intersection, a contradiction.
+
+Proposition~\ref{prop:coding} below makes the solvable pairs dense
+among valid pairs in the extension. Hence the indicated search
+fails closedness. The forcing is ccc of size $\aleph_1$, so it
+preserves cardinals. There are at most $(\aleph_1)^{\aleph_0}
+=2^{\aleph_0}$ nice names for reals and at most
+$((\aleph_1)^{\aleph_0})^{\aleph_1}=2^{\aleph_1}$ nice names for
+subsets of $\omega_1$, with the bounds computed in the ground.
+Ordinary Sealing persists by definition.
+\end{proof}
+
+The separation itself is familiar from Martin's axiom and
+almost-disjoint coding. It has a useful role here. Even with the
+same continuum, CP selects between two worlds by their ability
+to solve an interpolation problem. The restriction to old
+observations allows the new sequence as an input but prevents
+naming it as a parameter in the explanation.
+
+For relative consistency, begin with a proper class of supercompact
+cardinals, force ordinary Sealing by Woodin's collapse
+$\operatorname{Coll}(\omega,2^\kappa)$ at a supercompact $\kappa$
+\cite[Theorem 1.9]{MS}, and force $\MM$ at a higher supercompact
+\cite{FMS,ICM}. Theorem~\ref{th:main} applies. Higher supercompacts
+survive small forcing. The preceding example still has arbitrarily
+large supercompacts. One can also collapse the size of the continuum
+to $\aleph_1$ by countable partial functions. This adds no reals
+and preserves $\omega_1$ and Sealing, giving the opposite answer
+to CH. Thus neither ordinary Sealing nor the universal theory in
+Proposition~\ref{prop:univ} implies CP.
+
+\appendix
+\section{Two tests for the continuum}\label{app:real}
+
+The simplest search asks for an element of $B$ missing from the
+input. It gives an exact obstruction, even for sets $B$ outside
+the stipulated pointclass.
+
+\begin{prop}\label{prop:escape}
+Assume $\base$. For any $B\subseteq\R$, put
+\[
+                 U_B=\{t\in H:\exists r\in B\ (r\notin t)\}.
+\]
+If $B$ is uncountable, $U_B$ is dense in $H$. Moreover
+\[
+               U_B\text{ is closed}\quad\Longleftrightarrow\quad
+                                      |B|\ne\aleph_1 .
+\]
+\end{prop}
+\begin{proof}
+Take a nonempty test set. By Lemma~\ref{lem:realization} obtain
+a countable condition realizing the test at $t_0$. Choose
+$r\in B\setminus M_0$ where $M_0$ is its countable model.
+We can carry out Lemma~\ref{lem:iterate} while keeping $r$ out of
+every iterate.
+
+Indeed, suppose $r\notin M_\alpha$. For each function $f$ in
+$M_\alpha$ from its $\omega_1$ to reals, require the next generic
+ultrapower value $[f]$ to disagree with $r$ at some integer.
+This requirement is dense. Otherwise there would be a positive
+set $s$ in the model below which no disagreement could be secured.
+For every $n$, the part of $s$ on which $f(\xi)(n)\ne r(n)$
+would then be in $I_\alpha$. Hence
+\[
+  r(n)=1\quad\Longleftrightarrow\quad
+  \{\xi\in s:f(\xi)(n)=0\}\in I_\alpha.
+\]
+The sequence of sets on the right is in $M_\alpha$, so amenability
+of $I_\alpha$ puts $r$ in $M_\alpha$, a contradiction. There are
+only countably many requirements externally. Meet them together
+with genericity below the prescribed positive set. These functions
+cover all reals in the successor model by the ultrapower theorem,
+modifying a representative off a large set if necessary. At a
+limit, every real comes from an earlier stage and the maps fix
+reals. This proves the induction.
+
+The final image of $t_0$ belongs to the transitive last model
+and therefore omits $r$. It passes the test by ideal correctness.
+This proves density. If $|B|=\aleph_1$, then $B\in H$ is a missing
+point of $U_B$. If $|B|>\aleph_1$, $U_B=H$. If $B$ is countable,
+the complement is the test $B\subseteq t$ with allowed parameter
+$B\in\HC$.
+\end{proof}
+
+In particular $U_{\R}$ must be all of $H$ under the proposed
+principle. Under CH the set of all reals would itself be an input
+with no missing real. The next test yields more information.
+
+Let $Z=(z_\xi:\xi<\omega_1)$ be a sequence of pairwise almost
+disjoint infinite subsets of $\omega$, and $b\subseteq\omega_1$.
+Ask for a real $r$ such that
+\begin{equation}\label{eq:ad}
+      \xi\in b\quad\Longleftrightarrow\quad
+                 |r\cap z_\xi|=\aleph_0\qquad(\xi<\omega_1).
+\end{equation}
+Here $r$ is identified with a subset of $\omega$. Validity of the
+input and the displayed test use only bounded quantifiers,
+with the sets coding the sequence supplied.
+
+\begin{prop}\label{prop:coding}
+Under $\base$, solvable pairs are dense among valid pairs.
+If this single projection with $B=\R$ is closed, then every pair
+is solvable and $2^{\aleph_0}=2^{\aleph_1}$.
+\end{prop}
+\begin{proof}
+Given a test true at a valid pair, include validity and use
+Lemma~\ref{lem:realization}. In the countable condition $\MA$ gives
+a solution. Explicitly, a finite approximation to $r$ comes with a
+finite set of indices outside $b$ to be avoided by all further
+additions. Equal approximations are compatible by taking the union
+of restraints. For each $\xi\in b$ require hits above each integer,
+and for each $\xi\notin b$ require its eventual restraint. Almost
+disjointness gives density and the poset is $\sigma$-centered.
+The resulting real and test witnesses survive
+Lemma~\ref{lem:iterate}. Thus every basic neighborhood of the
+original pair contains a solvable pair.
+
+Closedness now gives the assertion for the original pair.
+Fix $Z$ once, for instance by taking initial segments of $\omega_1$
+distinct reals and coding finite strings by integers. The map
+$r\mapsto\{\xi:|r\cap z_\xi|=\aleph_0\}$ surjects onto $\PP(\omega_1)$.
+Cantor's theorem gives the strict inequality with $\aleph_1$.
+\end{proof}
+
+The cardinal equality in this proposition alone gives no upper bound
+of $\aleph_2$. The exact value $2^{\aleph_0}=\aleph_2$ follows under
+$\cl{\Gamma_0}$ by Theorem~\ref{th:main} and Woodin's consequence
+of $(*)$ \cite{W,AS,ICM}. Under $\base$, $\Gamma_0\subseteq\UB$,
+so the same holds under $\cl{\UB}$ without Sealing.
+
+\section{Limits on candidate sets}
+Permitting parameters
+from all of $H$ would make the test topology discrete. Permitting
+arbitrary sets of reals as candidate sets would make the principle
+false. The intermediate choice has a further feature. At the
+$L(\R)$ level it recovers $(*)$, while under ordinary Sealing the
+universally Baire version admits every candidate set of the
+generically invariant base $L(\UB)$.
+
+
+\begin{prop}\label{prop:limit}
+Under $\base$ the subspace $\codes$ has no isolated point. For
+every $a\in\codes$ there is a set of reals $B_a$ such that a
+projection with candidate set $B_a$ is precisely $\codes\setminus
+\{a\}$. Thus $\cl{\PP(\R)}$ fails.
+\end{prop}
+\begin{proof}
+Given a test at $a$, realize it at the mark of a normalized $p$
+with two disjoint positive sets. Let $s$ be one, so its complement
+is positive. Inside $M_p$ almost-disjoint code $s$ by a real $r$
+using the family of initial segments of the row reals of $a_p$
+as in Proposition~\ref{prop:coding}. Run two correct full iterations,
+putting $s$ and its complement, respectively, into the first generic.
+Write $\kappa=\omega_1^{M_p}$. The two images of $s$ disagree at
+$\kappa$ by the seed calculation. The final marks must differ,
+since the same final mark would determine the same row family
+by the absolute pairing and, with the fixed $r$, the same image
+of $s$. Both marks satisfy the given test.
+
+Let $B_a$ consist of reals coding a well-order of countable type
+$\xi$ together with the bit $a(\xi)$, using characteristic functions.
+A test at $b\in\codes$ requests a real of this kind and an
+isomorphism to an ordinal $\xi<\omega_1$ at which the supplied
+bit differs from $b(\xi)$. This realizes the claimed projection.
+Its missing point lies in its closure.
+\end{proof}
+
+\section{Verification and prior work}\label{sec:audit}
+
+\subsection*{A direct check in the counterexample worlds}
+The negative result under $\MM$ can be checked independently of
+both generic invariance and the preliminary forcing of Section~3.
+In these worlds $\MA$ and saturation of $\NS$ hold, and the
+large cardinals give $\PP(\omega_1)^\#$. Use a mark coding all
+countable ordinals as in Section~3. By \cite[Claim 2.6(a)]{AS},
+the collapse of the marked $H$ in a suitable countable elementary
+substructure is a genuinely iterable condition. Its ideal is an
+amenable predicate. Finite and countable lists and their individual
+signs are adequate for the following bookkeeping.
+
+Fix a true finite diagram and a disjoint stationary family as in
+Corollary~\ref{cor:negative}. Choose an entry to make nonstationary
+\emph{before} taking the hull by choosing $i$ as in the second
+proof of Theorem~\ref{th:width}. Put $B=\omega_1\setminus S_i$
+and include it, the entry and the diagram data in the hull.
+For each true positive requirement $T$, include $T\cap B$, which
+is stationary. Include enumerations for countable parameters and
+witnesses for all negative requirements. All these facts hold
+internally after collapse. Throughout the iteration choose generics
+containing the image of the collapsed $B$. On disjoint stationary
+pieces of the critical club require the images of the individual
+$T\cap B$ as in Lemma~\ref{lem:iterate}. The final image of $B$
+contains the critical club and the image of $S_i$ misses it.
+Every required positive image is stationary. Each required nonstationary image remains nonstationary by its
+disjoint club witness. The pure
+diagram transfers by transitivity and the real arguments are
+fixed. This proves the finite satisfiability used for the
+ultrapower in precisely the worlds used in Theorem~\ref{th:conflict}.
+The choice before collapse avoids any need to count modulo an
+external ideal inside the collapse.
+
+\subsection*{Machine verification}
+The accompanying Lean 4 development works with a filter $D$ and
+calls $T$ positive when it meets every member of $D$. For the
+club filter this is stationarity. The following is its proof
+boundary.
+\begin{itemize}
+\item \texttt{Cuts.lean} proves the subsingleton exception bound,
+the width inequality for any two index types with no injection
+from the larger into the smaller, and the separation conclusion
+given reflection of the combined existential test. It also
+constructs the ultrafilters avoiding the exceptional sets.
+\item \texttt{Diagram.lean} uses first-order structures and
+ultraproducts from Mathlib. Each atomic relation on a tuple has
+a support of size at most the designated budget. The file proves
+the diagonal embedding and the syntax and semantics of
+\eqref{eq:bad}. For the unary signature one dummy or actual test
+per atom suffices. For the countable one use $\omega$.
+\item \texttt{Transfer.lean} encodes finite signed diagrams by
+actual formulas. It deduces their realization from the existence
+for each positive $B$ of a structure satisfying the universal
+sentences of the ground structure and admitting an embedding of
+the restriction. One can equally use the universal inclusion
+alone, by \texttt{restriction\_of\_universal}.
+\item \texttt{Obstruction.lean} constructs an embedding into
+an ultrapower of the original structure. It proves the target
+satisfies the complete theory and the embedding fails to reflect
+\eqref{eq:bad}. \texttt{Stationarity.lean} concludes failure of
+model completeness for finite and countable supports.
+\item \texttt{Unary.lean} explicitly forms the expansion of an
+arbitrary fixed first-order language by a single unary relation,
+false on invalid inputs. Its theorem \texttt{Unary.counterexample}
+derives failure of both existential closure in models of the
+universal theory and model completeness from universal inclusion
+for restrictions and a countable disjoint positive family.
+\end{itemize}
+The formal statements are conditional on the stated realization
+or universal transfer hypotheses and the family data. Stationary
+splitting, the set-theoretic interpretation on $H$, the forcing
+and iteration arguments, the relative consistency inputs and
+Proposition~\ref{prop:psi} are paper arguments. The Lean proofs
+introduce no additional axioms. The file \texttt{Audit.lean}
+prints their dependencies.
+
+\subsection*{Other dependencies}
+The marked realization uses only countable parameters and
+internal existence of a tuple in the projective assertion.
+Retaining a fixed uncountable input would invalidate that
+reflection. The stationary partition in Lemma~\ref{lem:iterate}
+is Larson's \cite[Lemma 11]{Larson}. In the positive arguments
+a fixed condition, or a real predicate certifying its code,
+supplies iterability. No bounded test has to certify full
+iterability. Separate closure arguments give directedness and
+upward closure of the filter. Meeting dense sets alone would
+not suffice. The calibration uses \cite[Theorems 2.12, 2.16
+and 2.17]{AS}. In Section~\ref{sec:lift} preservation of old
+stationary sets gives correctness of old final ideals.
+The existence of a family comparison is a separate hypothesis.
+
+\subsection*{Assessment of novelty}
+The search covered closed projections, positive and existential
+types, model companions, bounded forcing axioms, $\Sigma_1$
+definability, generic iterations and Sealing. We compared arXiv
+versions, journal records, expository work and the general
+iteration framework of \cite[Chapter 4]{Lietz}.
+\begin{enumerate}
+\item The maximality program, the reduction of theories to a
+determinacy base and the continuum calculation are prior work
+\cite{W,AS,ICM}. Genericity of canonical filters and its bounded
+forcing axiom characterization are central to \cite{AS}.
+In the two calibrated cases CP gives a presentation of known
+axiom strength.
+\item Viale explicitly motivates $(*)$ by algebraic maximality,
+studies universal invariance and proposes model companionship
+\cite{Viale,VSurvey,Bourbaki}. The motivation by existential
+closure is prior work. The precise signature matters.
+Theorem~\ref{th:comp} proves a companion statement for the family
+predicate in the fixed ground vocabulary, using ordinary Sealing
+without assuming precipitousness in the ground. We do not identify
+the different hypotheses called Sealing or $\mathsf{MAX}$ in
+these sources.
+\item The closest result located for the negative theorem is
+\cite[Lemma 4.11]{LSS}. Its single moving set does not supply
+simultaneous survival of the auxiliary positive requirements.
+The separation by the number of these requirements, its application
+to the unary signature and the criterion of Theorem~\ref{th:class}
+are the clearest candidates for a distinct contribution.
+No exact earlier statement was located in the sources examined.
+This is a limited priority assessment.
+\item The family-model application is a conditional use of earlier
+Sealing work \cite{MS,Eta} with standard name evaluation.
+The uniform translation by old predicates, including why it survives
+passage to the old vocabulary, requires more than agreement on
+sentences in the original membership language.
+\end{enumerate}
+
+The technical question for further scrutiny is whether other
+formulations of the companion assertion already include the
+stronger bounded predicates. The separate foundational choice
+is whether to require existential closure of the ambient universe.
+The argument supplies a reason for doing so. Proposition~\ref{prop:control}
+shows explicitly what such a choice excludes.
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{AS}
+D. Asper\'o and R. Schindler, \emph{Martin's Maximum$^{++}$ implies
+Woodin's axiom $(*)$}, Ann. of Math. (2) \textbf{193} (2021),
+793--835. Numbering and page references follow
+\href{https://arxiv.org/abs/1906.10213v2}{arXiv:1906.10213v2}.
+\bibitem{ICM}
+D. Asper\'o and R. Schindler,
+\href{https://doi.org/10.1137/25M180295X}{\emph{Forcing axioms and
+the continuum problem: Hilbert's first problem revisited}},
+Proc. Int. Congr. Math. 2026, vol.~3, 3--13.
+\bibitem{Eta}
+\href{https://github.com/vltanh/lean4-eta-sealing/blob/c21a38fc47c42903b663d70df0006824bebfd1e6/paper/SealingAtEta.pdf}{\emph{Countable sequences and Sealing for the uB-powerset}},
+research manuscript, December 28, 2026, commit \texttt{c21a38f}.
+\bibitem{FM} W. G. Fleissner and A. W. Miller,
+\href{https://people.math.wisc.edu/~awmille1/res/qsets.pdf}{\emph{On $Q$ sets}},
+Proc. Amer. Math. Soc. \textbf{78} (1980), no.~2.
+\bibitem{FMS}
+M. Foreman, M. Magidor and S. Shelah, \emph{Martin's maximum,
+saturated ideals, and nonregular ultrafilters. I}, Ann. of Math.
+(2) \textbf{127} (1988), 1--47.
+\bibitem{Kakuda} Y. Kakuda,
+\href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/on-a-condition-for-cohen-extensions-which-preserve-precipitous-ideals/3EDBC76346A5079AEEFB753C73AD9829}{\emph{On a condition for Cohen extensions which preserve precipitous ideals}},
+J. Symbolic Logic \textbf{46} (1981), 296--300.
+\bibitem{Larson}
+P. B. Larson,
+\href{https://paulblarson.github.io/appalachian-larson-pmax.pdf}{\emph{An introduction to $\Pmax$ forcing}},
+lecture notes, October 25, 2009, Lemmas 4, 6, 11, 18 and Facts 23--24.
+\bibitem{Lietz} A. Lietz,
+\href{https://andreas-lietz.github.io/resources/PDFs/AJourneyGuidedByTheStars.pdf}{\emph{Forcing NS on $\omega_1$ is $\omega_1$-dense from large cardinals. A journey guided by the stars}},
+doctoral dissertation, Universit\"at M\"unster, 2023.
+\bibitem{LSS} P. L\"ucke, R. Schindler and P. Schlicht,
+\href{https://arxiv.org/abs/1710.09766}{\emph{$\Sigma_1(\kappa)$-definable subsets of $H(\kappa^+)$}},
+J. Symbolic Logic \textbf{82} (2017), 1106--1131.
+\bibitem{MS} S. M\"uller and G. Sargsyan,
+\href{https://doi.org/10.1016/j.aim.2025.110357}{\emph{Towards a generic absoluteness theorem for Chang models}},
+Adv. Math. \textbf{476} (2025), 110357.
+\bibitem{ST} G. Sargsyan and N. Trang,
+\href{https://math.unt.edu/~ntrang/SealingBSLv2.pdf}{\emph{Sealing of the universally Baire sets}},
+Bull. Symbolic Logic \textbf{27} (2021), especially the introduction.
+\bibitem{Viale} M. Viale,
+\href{https://arxiv.org/abs/2109.02285v10}{\emph{Absolute model companionship, forcibility, and the continuum problem}},
+arXiv:2109.02285v10, 2022.
+\bibitem{VSurvey} M. Viale,
+\href{https://arxiv.org/abs/2204.13756}{\emph{What model companionship can say about the continuum problem}},
+arXiv:2204.13756.
+\bibitem{Bourbaki} M. Viale,
+\href{https://arxiv.org/abs/2305.07784v2}{\emph{Strong forcing axioms and the continuum problem}},
+S\'eminaire Bourbaki, expos\'e 1207, arXiv:2305.07784v2,
+2023, especially Theorem 9.12 and Definition 9.13.
+\bibitem{W} W. H. Woodin, \emph{The Axiom of Determinacy, Forcing
+Axioms, and the Nonstationary Ideal}, 2nd ed., de Gruyter, 2010.
+\end{thebibliography}
+\end{document}
