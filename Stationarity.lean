@@ -1,4 +1,6 @@
 import Stationarity.Unary
+import Stationarity.Boundary
+import Stationarity.Capture
 
 /-! Specializations to the unary ideal predicate and to countable tests.
 The external hypothesis is universal invariance in a club extension,

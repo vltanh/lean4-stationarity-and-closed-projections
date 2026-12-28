@@ -62,9 +62,14 @@ containing all reals, closedness of the corresponding projections is
 equivalent to existential closure, model completeness and a canonical
 genericity condition. This gives an argument for the principle
 independent of cardinal arithmetic. We construct a non-elementary
-embedding into an ultrapower. It gives relative counterexamples to
-the model companion implications in two theorems of Viale in their
-specified first-order languages.
+embedding into an ultrapower. It gives relative counterexamples
+to two model companion implications in Viale's stated signatures.
+In the language naming bounded ideal formulas we prove the
+equivalence of SSP reflection, companionship, $\Pi_2$ consistency
+and $\Pi_2$ forceability. For universally Baire predicates the
+proof uses local comparisons for single sets of reals. We also
+separate mere genericity from capture of the ambient subsets
+of $\omega_1$.
 \end{abstract}
 \maketitle
 
@@ -172,17 +177,21 @@ which a stationary family acquires a nonstationary member.
 Proposition~\ref{prop:psi} separates the consistency test in the
 second theorem from truth in $H$.
 
-Two consequences indicate the scope of the positive result. With ordinary
-Sealing and a supercompact, existential closure for abstract first-order
-extensions agrees with reflection from actual SSP forcing extensions
-(Corollary~\ref{cor:actual}). Here SSP means preserving $\omega_1$ and
-its old stationary subsets. Moreover CP can fail after a ccc forcing
+The positive result has two parts. Under $\base$ and a
+supercompact, naming bounded ideal formulas throughout gives
+all four comparisons in the bounded version of Theorem 9.12
+(Theorem~\ref{th:comp}). The proof works one universally Baire
+predicate at a time. With generic tameness the corresponding
+version of Theorem 5.6 holds with capture
+(Theorem~\ref{th:five}). A generic filter alone is insufficient
+(Proposition~\ref{prop:weak}). Here SSP means preserving
+$\omega_1$ and its old stationary subsets. Moreover CP can fail after a ccc forcing
 that leaves all cardinals and both $2^{\aleph_0}$ and $2^{\aleph_1}$
 unchanged (Proposition~\ref{prop:control}).
 
 Sections~\ref{sec:syntax}--\ref{sec:bound} prove the minimality and
 separation statements. Sections~\ref{sec:fil}--\ref{sec:companion}
-give the positive result and the application to Sealing.
+give the positive result and the two bounded-language theorems.
 The cardinal consequences and a proof audit appear in the appendices.
 The use of the family-model comparison is conditional and confined to
 Section~\ref{sec:lift}.
@@ -1202,104 +1211,498 @@ both sides is an existential sentence. If the extension is SSP,
 the old input continues to satisfy its obstructing test. This
 explains why no new solution at that input can appear under CP.
 
-\section{A common model companion from Sealing}\label{sec:companion}
+\section{Bounded predicates and the two equivalences}\label{sec:companion}
 
-Ordinary Sealing supplies $\PP(\R)\cap L(\UB)=\UB$ in every set
-forcing extension and elementary comparisons of these bases
-transporting old universally Baire sets to their interpretations.
-We only use these clauses. The next statement concerns the fixed
-ground vocabulary. Model completeness need not survive an arbitrary
-reduct, so the restriction to old symbols requires a proof.
+\subsection*{What is included in a bounded formula?}
+In \cite[Section 3.2, footnote 29]{Viale} the author explicitly
+distinguishes a bounded quantification involving an additional
+predicate from a quantifier-free formula. The printed example uses
+$A(y)$, so it can even be simplified by taking $A(y)$ outside the
+quantifier. The important point is the syntactic convention.
+Footnote 42 and Notation 4.3.1 specify the arities again.
+In \cite[Definitions 7.1--7.2]{Bourbaki} the original formulas
+are in membership, and Section 9.3 specifies the quantifier-free
+matrix convention. We find no blanket convention closing the
+signature under bounded formulas after adjoining the ideal.
+Compare also the unary interpretation in
+\cite[p.~22]{VSurvey}. The use of ideal correctness in \cite[Section 5.4.1]{Viale}
+suggests the mathematical reason for allowing such formulas.
+It cannot itself provide a syntactic convention.
 
-\begin{thm}\label{th:comp}
-Assume $\base$, ordinary Sealing and a supercompact cardinal.
-Use $\Ll(\UB^V)$ with the countable constants of $V$. There is
-a single complete model companion $T^*$ of the theory of $H^V$,
-also of the theory of the universe in this language (understood
-schematically). Every set forcing extension $W$ satisfying
-$\cl{\UB^W}$ realizes $T^*$ on its $H^W$ in the old vocabulary.
-The following are equivalent.
+There is a second, independent distinction. Put $K=L(\FamA)$.
+Definition 5.5 of \cite{Viale} asks for a filter meeting dense
+sets definable in $K$. The proof in Section 5.3 uses equality of
+the two $H_{\omega_2}$'s. Theorem 5.5.3(1) explicitly requires
+$\PP(\omega_1)^V\subseteq K[G]$. We treat both requirements,
+even granting the weaker one genericity for \emph{every} dense
+set in $K$.
+
+\subsection*{Languages and hypotheses}
+Write $\mathcal L_b(\Gamma)$ for membership with the pure symbols
+of Section~\ref{sec:bound}, $\omega_1$, $\NS$, predicates from
+$\Gamma$ and symbols for all bounded formulas in membership with
+the ideal predicate. Write $\mathcal L_f(\Gamma)$ for the version
+also allowing the real predicates inside those bounded formulas.
+Symbols have their actual definitions in each structure. In either
+language the existential fragment has an ordinary quantifier-free
+matrix. In the first version one can use $\Ll(\Gamma)$ throughout.
+Indeed both signs of every added bounded predicate are existential
+in $\Ll$ by Lemma~\ref{lem:nf}, and $\All$ has a bounded definition.
+Thus the translations preserve existential tests and, by translating
+their universal closures, the $\Pi_2$ comparisons on actual structures.
+For the consistency comparison below we argue directly in each
+language. We allow the constants for $\HC$ as before. They can be
+suppressed throughout by the singleton definitions in
+Section~\ref{sec:syntax}. In particular all coding formulas using a
+fixed countable parameter can supply the unique decoded object
+existentially instead.
+
+Assume $\base$. For $D\in\UB$ let
+\[
+       K_D=L(D,\R),\qquad \Gamma_D=\PP(\R)\cap K_D .
+\]
+We consider a nonempty $\Gamma\subseteq\UB$ closed under finite
+tagged joins with $\Gamma_D\subseteq\Gamma$ for every $D\in\Gamma$.
+Woodin's theorem gives $\Gamma_D\subseteq\UB$
+\cite[Theorem 2.11]{Koellner}. Thus $\UB$ itself qualifies.
+So does the pointclass of any transitive inner model containing
+all reals whose sets of reals are universally Baire.
+In particular this covers the Chang model under the hypothesis
+in \cite[after Theorem 9.11]{Bourbaki}. Using finite real powers
+by coding, $\Gamma_D$ is productive by the closure of $K_D$ and
+\cite[Theorem 2.10]{AS}, and $K_D=L(\Gamma_D,\R)$.
+
+\begin{lem}[Universal transfer with bounded predicates]\label{lem:full}
+For either language, $H$ and $V$ agree on existential sentences.
+These sentences are invariant under arbitrary set forcing in the
+fixed old vocabulary, with real predicates read canonically.
+Inclusions into SSP extensions are embeddings.
+\end{lem}
+\begin{proof}
+The size-$\aleph_1$ hull proof of Proposition~\ref{prop:univ}
+applies to the full language. On elements of the transitive
+collapse the real predicates and the ideal are correct. Induct
+on bounded formulas, since all members of a collapsed argument
+belong to the collapse. The same bounded induction proves the
+SSP assertion on old arguments. For $\mathcal L_b$ invariance
+follows already from Lemma~\ref{lem:nf} and
+Proposition~\ref{prop:univ}.
+
+Here are details for $\mathcal L_f$, where freezing a finite
+set of reals would not suffice. Join the finitely many real
+predicates into $D$. In any world under consideration the
+sentence holds exactly when there is a countable transitive
+witness model with a normal ideal, iterable with respect to $D$,
+satisfying the sentence internally. Use models of the fragment
+in Section~3, with the named countable objects internally
+hereditarily countable. Require a distinguished set $d=D\cap M$
+in the model and for each countable generic iteration $j$ with
+last model $M'$ require well-foundedness and
+$j(d)=D\cap M'$. Include initial segments in this requirement.
+
+For the forward direction first pass as in Section~3 by SSP
+forcing to precipitousness and $\MA$. The original witnesses
+still work. In that extension use \cite[Theorem 4.9]{LarsonHand}
+with $A$ the interpretation of $D$. Take an inaccessible $\gamma$
+above the data and a strong limit $\theta$ of cofinality greater
+than $\omega_1$ containing the requisite trees and measures.
+Indeed the sets projective in $A$ are universally Baire and
+admit the required $\gamma^+$-weakly homogeneous representations
+under $\base$ \cite[proof of Theorem 2.10]{AS}. Take a countable
+elementary hull in $H_\theta$ containing $\gamma,A$, the ideal,
+the witnesses and the small parameter enumerations. Apply Larson's
+theorem to the collapse of the hull intersected with $H_\gamma$,
+with trivial further forcing and its internal nonstationary ideal.
+It supplies precisely the iterability and predicate correctness
+above. The existence statement is first-order over $(\HC,\in,D)$.
+One quantifies over codes of countable iterations, with failure
+of well-foundedness witnessed by a real. The assertion therefore
+reflects to the original world by \cite[Lemma 2.9]{AS}.
+
+Conversely perform the bookkeeping of Lemma~\ref{lem:iterate}
+on the witnessing model. At the direct limit every real comes
+from a countable stage and all subsequent maps fix it. Thus
+correctness for $D$ survives together with correctness for $\NS$.
+Transitivity gives the bounded matrix in $H$. Applying the same
+$\HC$ absoluteness between any two successive forcing worlds
+proves invariance.
+\end{proof}
+
+\begin{lem}[Only finitely many real predicates are needed]\label{lem:local}
+Assume $\base$. In any set forcing extension $W$ satisfying
+$\MM$, the theory of $H^W$ in either old language is model
+complete. In fact, each formula has an existential equivalent
+using old symbols, uniform over all these $W$.
+\end{lem}
+\begin{proof}
+Fix a formula and let $D$ code its real predicates by a tagged
+join, using a dummy predicate if necessary. Old countable
+parameters can be included by real codes. In $W$ work over
+$K_{D^W}=L(D^W,\R^W)$. By \cite[Theorem 2.12]{AS}, each
+canonical $g_a$ for $a\in\codes^W$ is generic over this base.
+Capture and the union of the marks follow from
+\cite[Lemma 2.5 and Claim 2.6]{AS} as in
+Theorem~\ref{th:main}. Hence Theorem~\ref{th:character} applies.
+Unpack the bounded predicates in the original formula. Its
+existential definition over $H^W$ uses a single real predicate
+for the forcing code set of Section~\ref{sec:fil} and uses
+only bounded ideal tests after that real choice.
+
+The old vocabulary issue is essential. Form this code set $B$
+in $K_D$ by the same forcing definition, whether or not a
+capturing generic exists in $V$. Then $B\in\Gamma_D\subseteq\Gamma$.
+Apply Woodin's generic comparison for a \emph{single} universally
+Baire set to $D\oplus B$ \cite[p.~88]{MuellerReport}. It gives
+an elementary map
+\[
+ L(D\oplus B,\R)\longrightarrow
+ L((D\oplus B)^W,\R^W)
+\]
+taking the tagged set to its canonical interpretation and fixing
+old reals. The two components consequently go to $D^W,B^W$.
+Relativize the assertion defining $B$ to $L(D,\R)$ inside the
+source. Elementarity implies that $B^W$ is exactly the code set
+defined in $L(D^W,\R^W)$. This argument avoids any uniqueness
+assumption on a map for $D$ alone. The existential translation
+therefore uses an old symbol and works in every indicated $W$.
+This proves model completeness by the existential test.
+\end{proof}
+
+\begin{lem}[The logical comparison]\label{lem:logic}
+Let $X\hookrightarrow Y$ be a first-order embedding. Assume
+$X,Y$ agree on existential sentences and $\Th(Y)$ is model
+complete. Let $\mathcal W$ be a class of structures including
+$X,Y$, all agreeing with $X$ on existential sentences. The
+following are equivalent.
 \begin{enumerate}
-\item $\cl{\UB^V}$.
-\item $\Str_{\UB^V}\models T^*$.
-\item $H^V$ is elementary in $H^W$ in the indicated language
-for some SSP extension $W$ satisfying $\MM$.
-\item The same elementarity holds for every SSP extension
-$W$ satisfying $\cl{\UB^W}$.
+\item The embedding reflects existential formulas with parameters.
+\item $\Th(X)$ is model complete.
+\item A $\Pi_2$ sentence is true in $X$ exactly when it is
+consistent with the Boolean combinations of existential sentences
+true in $X$.
+\item A $\Pi_2$ sentence is true in $X$ exactly when it is true
+in some member of $\mathcal W$.
 \end{enumerate}
+\end{lem}
+\begin{proof}
+For each existential $p(x)$ take an existential $q(x)$ defining
+its complement in $Y$. Incompatibility is universal and holds in
+$X$. Under (1) every tuple of $X$ satisfies one of $p,q$, by
+reflection. The same coverage follows under (3) or (4), since
+$\forall x\,(p(x)\lor q(x))$ is equivalent to a $\Pi_2$
+sentence true in $Y$. Thus existential formulas have existential
+complements in $X$. Induction gives existential equivalents for
+all formulas modulo $\Th(X)$, proving (2).
+
+Under (2), any structure agreeing on existential sentences with
+$X$ embeds into a model of $\Th(X)$ by its atomic and negated
+atomic diagram. Applying this to $Y$ and composing with the
+given embedding proves (1). If $\forall x\,p(x)$ fails in $X$,
+choose the existential complement $q$ in $X$. Every structure
+agreeing on existential sentences has a witness for $q$ and
+satisfies the universal incompatibility of $p,q$. Thus the
+sentence fails in every such structure. The other direction
+uses $X$ itself, giving (3) and (4).
+\end{proof}
+
+\begin{thm}[Bounded-predicate form of Theorem 9.12]\label{th:comp}
+Assume $\base$ and a supercompact. Take $\Gamma$ as above.
+Use either $\mathcal L_b(\Gamma)$ or $\mathcal L_f(\Gamma)$
+throughout. Put $S=\Th(V)$, understood schematically,
+and $T=\Th(H)$. The following are equivalent.
+\begin{enumerate}
+\item Inclusion on $H$ reflects existential formulas with old
+parameters from every SSP extension.
+\item $T$ is the model companion of $S$.
+\item For every $\Pi_2$ sentence $\psi$,
+$H\models\psi$ iff $\psi+S_{\forall\vee\exists}$ is consistent,
+where $S_{\forall\vee\exists}$ consists of the Boolean combinations
+of existential sentences true in $V$.
+\item For every $\Pi_2$ sentence $\psi$, $H\models\psi$ iff
+$H^W\models\psi$ for some set forcing extension $W$ with the
+old predicates read canonically.
+\item $\cl{\Gamma}$ holds.
+\end{enumerate}
+In particular the result holds for $\Gamma=\UB$ without a global
+Sealing hypothesis and for the Chang model pointclass under the
+large cardinal assumptions in \cite[Theorem 9.12]{Bourbaki}.
 \end{thm}
 \begin{proof}
-There is an SSP extension satisfying $\MM$ by the supercompact
-hypothesis \cite{FMS,ICM}, hence a qualifying world by
-Theorem~\ref{th:main}. For any qualifying $W$ take a Sealing map
-$j:K^V\to K^W$, $K=L(\UB)$. It fixes old $\HC$ by real coding.
-Translate each old sentence to a sentence about the $H$ computed
-in a $\Pmax$ extension with its named predicates given by a
-finite tuple $y\in K^V$. By Lemma~\ref{lem:decide} in $W$,
-its truth on $H^W$ is equivalent to every normalized condition in
-$K^W$ forcing that translation with parameter $j(y)$. By elementarity
-this is exactly the corresponding assertion over $K^V$.
-It defines $T^*$ in $V$. This definition is uniform in sentence
-codes since the relativized truth concerns a set structure and the
-forcing relation for its satisfaction predicate. Thus no truth
-predicate for $K^V$ is needed.
+Choose an SSP extension $W$ satisfying $\MM$ using the
+supercompact. Apply Lemma~\ref{lem:logic} to $X=H^V$,
+$Y=H^W$ and all set forcing extensions, including the trivial
+one. Lemmas~\ref{lem:full} and~\ref{lem:local} verify the
+hypotheses. A model of $S_{\forall\vee\exists}$ agrees with
+$X$ on existential sentences since the fragment contains their
+negations when true. Equality of universal theories reduces (2)
+to model completeness. Its reflection consequence applies to
+every SSP inclusion by Lemma~\ref{lem:full}, giving the full (1).
 
-For a formula with free variables use the code set $B_{\varphi,y}$
-of Section~\ref{sec:fil}, formed in $K^V$. It is universally Baire
-by Sealing. The code set needed for the proof of
-Theorem~\ref{th:character} in $W$ is exactly $j(B_{\varphi,y})$,
-by definability of the forcing relation. This is the interpretation
-of an \emph{old} symbol. The rest of the decoding formula uses only
-pure tests and $\All$. Hence every formula of the old language
-has an existential equivalent in $T^*$. This proves model completeness.
-Proposition~\ref{prop:univ} gives equality of universal theories,
-so $T^*$ is the model companion. Uniqueness is the usual model
-companion theorem. Equivalently, the two complete candidate theories
-embed models into one another in alternating chains, whose two
-elementary subsequences have the same union.
+Model completeness in $\mathcal L_b$ gives (5) by the two-way
+existential translations with $\Ll$ and
+Proposition~\ref{prop:ec}. In $\mathcal L_f$, (1) implies
+(1) in $\mathcal L_b$ by reduct, so it too gives (5).
+Conversely (5) implies $\cl{\Gamma_D}$ for every $D\in\Gamma$.
+Each formula, including one with bounded real predicates, can be
+interpreted over $N_{K_D}$ using a single join $D$ and the old
+parameters. Theorem~\ref{th:character} for $K_D$ gives an
+existential equivalent using a real predicate from $\Gamma_D$.
+This proves model completeness in both languages.
 
-If (1) holds, the ground itself qualifies, giving (2).
-Conversely (2) gives (1) by Proposition~\ref{prop:ec}.
-In an SSP extension inclusion is an embedding in the list language,
-since old families have precisely their old entries, their stationarity
-is preserved and real predicates agree on old reals. Model completeness
-now gives (2) to (4). Existence of the indicated $\MM$ extension
-gives (4) to (3), and (3) implies (2) by agreement on sentences.
+The last clause in the display of \cite[Theorem 9.12]{Bourbaki}
+omits the constant for $\omega_1$. Here it is dispensable.
+Among ordinals $z$ the formula
+$\neg\NS(z)\land\forall u\in z\,\NS(u)$ singles out
+$\omega_1$. It is a named bounded check. Quantify $z$ universally
+and guard the matrix by this check, preserving the $\Pi_2$ form.
 \end{proof}
 
-\begin{cor}[Abstract and actual extensions]\label{cor:actual}
-Under the hypotheses of Theorem~\ref{th:comp}, the following
-requirements on $\Str_{\UB^V}$ are equivalent.
-\begin{enumerate}
-\item Existential closure among all models of its universal theory.
-\item Reflection of existential formulas with old parameters from
-every SSP set forcing extension, reading the old predicates canonically.
-\item Such reflection from one SSP extension satisfying $\MM$.
-\end{enumerate}
+\begin{cor}[One extension and a common companion]\label{cor:actual}
+Under Theorem~\ref{th:comp}, reflection from one SSP extension
+satisfying $\MM$ suffices. The structures in all set forcing
+extensions satisfying $\cl{\UB^W}$ have the same complete
+model-companion theory $T^*$ in the old vocabulary for $\Gamma$.
+For each such SSP extension, the inclusion from the ground is
+elementary iff the equivalent conditions of Theorem~\ref{th:comp}
+hold.
 \end{cor}
 \begin{proof}
-Inclusion into each indicated extension preserves the language,
-and Proposition~\ref{prop:univ} gives the same universal theory.
-Thus (1) implies (2). The supercompact gives (2) to (3).
-
-Suppose (3) and let $W$ be that extension. If an existential
-search fails at an old tuple, reflection ensures that it fails
-in $W$. In $W$ its complement has an existential definition
-in the old vocabulary by Theorem~\ref{th:comp}. Reflect a witness
-for this definition back down. The universal sentence forbidding
-simultaneous witnesses is common to the two worlds. Freeze the
-finitely many real arguments in the reflected witness as in
-Proposition~\ref{prop:ec}. The resulting test holds of the
-original tuple and rules out success in the ground. This gives
-$\cl{\UB^V}$ and hence (1).
+The first assertion is Lemma~\ref{lem:logic}. In each indicated
+extension, $\cl{\UB^W}$ supplies all the local instances
+$\cl{\Gamma_{D^W}}$ needed in Lemma~\ref{lem:local}.
+Thus its proof gives model completeness. All these theories are
+companions of the same ground theory by universal invariance,
+so uniqueness gives the assertion. The common theory can also
+be defined in the ground using the forcing relation for an
+SSP forcing of $\MM$ and satisfaction in a set structure.
+For SSP extensions apply model completeness to the inclusion
+when both structures model $T^*$. Conversely elementarity gives
+the same complete theory and hence (2).
 \end{proof}
 
-This gives a second reading of the axiom. It is enough to insist that solutions obtained while preserving all
-old stationarity facts should already exist. One can even test this
-in one SSP extension satisfying $\MM$. No general belief that arbitrary
-nonstandard structures are possible universes is needed. The remaining
-normative step is to require reflection to the present universe.
-Sealing by itself does not make that choice.
+Clause (1) uses the bounded language throughout, including in
+the reflection requirement. It is the bounded-ideal version of
+$\Gamma$-$\mathsf{BMM}^{++}$ in $\mathcal L_b$, and allows
+all bounded real-predicate checks in $\mathcal L_f$. This makes
+the correction to Definition 9.7 explicit. Whether the unary
+reflection fragment by itself suffices here is a separate
+question. We next identify the generic-filter form of clause (1).
+
+\begin{lem}[Genericity with capture]\label{lem:capture}
+Let $K=L(S)$ contain all reals with $\Gamma_K\subseteq\UB$.
+Assume $\base$ and a supercompact. Suppose in an SSP extension
+$W$ satisfying $\MM$ there is a transitive constructible base
+$K'$ containing all its reals, with $\Gamma_{K'}\subseteq\UB^W$,
+and an elementary comparison $j:K\to K'$ fixing old reals.
+Then $\cl{\Gamma_K}$ is equivalent to the existence in $V$
+of a filter $G$ generic for $\Pmax$ over $K$ satisfying
+\[
+                        \PP(\omega_1)^V\subseteq K[G].
+\]
+\end{lem}
+\begin{proof}
+The forward implication is Theorem~\ref{th:character}.
+For the converse we explain why a single arbitrary capturing
+generic suffices. In both bases $\Pmax$ is cone homogeneous.
+For the presentation with amenable ideals, apply the argument of
+\cite[Lemmas 2.7--2.10]{LarsonHand} in the respective ambient
+universe. The needed sharps for reals hold by $\base$.
+For two given conditions one obtains two refinements
+on a common countable precondition, differing in their marks.
+The refinements lie in the base by real coding. The cone
+isomorphism replaces one mark by the image of the other along
+the uniquely determined iteration. Its graph is definable from
+these countable parameters and the iteration relation, absolute
+by real coding. Hence the isomorphism itself belongs to the base.
+In particular any sentence with check parameters forced by one
+condition is forced by the top condition.
+
+Fix a formula $\varphi(x)$ of $\Ll(\Gamma_K)$ and its finite
+tuple of predicate parameters $y$. In $K$ form the set $B$ of
+forcing codes in Section~\ref{sec:fil}, translating $\varphi$
+to a statement over the $H$ of the extension. Write $E_B(x)$
+for the corresponding existential decoding formula. Here and
+in the forcing statement use the description of $H$ by injections
+of transitive closures into $\omega_1$. We claim
+\begin{equation}\label{eq:forced}
+ K\models 1\forces_{\Pmax}
+      \left[H\models\forall x\,(\varphi(x,\check y)
+                           \leftrightarrow E_{\check B}(x))\right].
+\end{equation}
+Both formulas are fixed finite formulas. This assertion is
+first-order over the base.
+
+In $W$, $\Gamma_{K'}$ is productive and is the pointclass of
+$L(\Gamma_{K'},\R^W)$ by inclusion in $K'$. Each dense subset
+of $\Pmax$ in $K'$ is coded by a set of reals in $\Gamma_{K'}$
+and can be recovered from its code. Thus \cite[Theorem 2.12]{AS}
+and the capture argument in Theorem~\ref{th:main} give the
+hypothesis of Theorem~\ref{th:character}(2) over $K'$.
+The forcing code set for $j(y)$ is $j(B)$ by elementarity.
+In one of these canonical generic extensions of $K'$ the
+displayed equivalence holds by the decoding proof of
+Theorem~\ref{th:character}. The truth lemma and cone homogeneity
+give the image of~\eqref{eq:forced} in $K'$. Elementarity
+gives~\eqref{eq:forced} in $K$.
+
+Evaluate~\eqref{eq:forced} at the given $G$. The captured
+subsets compute $H$ and its ideal correctly. Hence $\varphi$
+has an existential equivalent in the original structure.
+This proves model completeness of its list theory, and thus
+$\cl{\Gamma_K}$ by Theorem~\ref{th:class}. We never identify
+an arbitrary $G$ with a particular canonical $g_a$.
+\end{proof}
+
+\begin{cor}[Dense sets coded in the pointclass]\label{cor:star}
+Under Theorem~\ref{th:comp} the equivalent clauses also say
+that there is a $\Pmax$ filter meeting every dense set whose
+real condition codes form a member of $\Gamma$, with
+$\PP(\omega_1)^V\subseteq L(\R)[G]$.
+\end{cor}
+\begin{proof}
+Given $\cl{\Gamma}$ choose one $a\in\codes$. The same $g_a$
+works over every $K_D$ by Theorem~\ref{th:character}, including
+its stronger capture in $L(\R)[g_a]$. A dense set coded by
+$D\in\Gamma$ belongs to $K_D$. Conversely such a $G$ is
+generic over every $K_D$ since $\Gamma_D\subseteq\Gamma$.
+Apply Lemma~\ref{lem:capture} with Woodin's comparison for $D$
+to obtain $\cl{\Gamma_D}$ for each $D$. Every projection
+in $\cl{\Gamma}$ occurs in one of these instances.
+\end{proof}
+
+For $\UB$ this is the dense-code formulation of the star
+principle, with determinacy supplied by $\base$.
+Compare \cite[after Theorem 2.12]{AS}. If
+$\PP(\R)\cap L(\UB)=\UB$, every dense set in $L(\UB)$ has
+such a code. The proof for the dense-code formulation requires
+no identification of that entire power set with $\UB$.
+
+\subsection*{A single generic in Theorem 5.6}
+For the comparison of forcings use
+\cite[Definition 5.5.6 and Fact 5.5.7]{Viale}.
+On the dense presentation the ideal is the internal nonstationary
+ideal and the order requires the same final ideal agreement.
+The density witnesses are countable, so the dense comparison
+also holds inside the bases with all reals. Restricting a generic
+to a dense suborder or taking its upward closure gives the same
+extension. In particular this passage preserves the capture clause.
+
+\begin{thm}[Bounded-predicate form of Theorem 5.6]\label{th:five}
+Under the standing hypotheses of \cite[Theorem 5.6]{Viale},
+let $K=L(\FamA)$. In either bounded language for $\FamA$ the
+following are equivalent.
+\begin{enumerate}
+\item $\NS$ is precipitous and some $\Pmax$-generic $G$ over
+$K$ satisfies $\PP(\omega_1)^V\subseteq K[G]$.
+\item $\NS$ is precipitous and the theory of $H$ is the model
+companion of the theory of $V$.
+\end{enumerate}
+The equivalence of the two remaining clauses holds also when
+precipitousness is omitted from both sides.
+\end{thm}
+\begin{proof}
+Use the defining formula of $\mathsf{MAX}(\FamA)$ from
+\cite[Notation 5.1 and Definition 5.2]{Viale}. Its countable closure implies
+that $K$ contains every real, by coding a real as a sequence of
+two distinct members of $\FamA$. Such members exist by
+constructible closure. Also $\Gamma_K=\FamA\subseteq\UB$.
+Consequently $\FamA$ satisfies the local closure requirements
+above. Force $\MM$ by SSP forcing at the supercompact.
+In that extension the same clauses hold for the newly evaluated
+family. Clause (3) of $\mathsf{MAX}$ supplies the comparison
+from $K$ to $L(\FamA^W)$ fixing old reals. Here one uses an
+increasing map between the indicated classes of indiscernibles.
+Lemma~\ref{lem:capture} identifies capture with $\cl{\FamA}$.
+Theorem~\ref{th:comp} identifies the latter with companionship.
+The common precipitousness conjunct may now be inserted.
+\end{proof}
+
+\begin{proof}[Direct proof from reflection to capture]
+There is a useful way to see the reverse implication at the
+level of filters. Fix any $a\in\codes^V$ and an SSP extension
+$W$ satisfying $\MM$. The comparison reflects existential
+formulas under (2) by Lemma~\ref{lem:full} and the diagram
+argument in Lemma~\ref{lem:logic}. The mark $a$ remains valid.
+In $W$ let $J=g_a^W$. Over each local base $L(D,\R^W)$
+for $D\in\UB^W$ it is a capturing generic with union of marks
+$a$ by \cite[Theorem 2.12 and Claim 2.6]{AS}.
+Write $G=g_a^V$. For each old condition $p$, membership in $G$
+is the existential test $\itp(p,a)$, so
+\[
+                         p\in G\iff p\in J.
+\]
+In particular upward closure transfers. Existence of a member
+and existence of a common strengthening in the filter for two
+old members also reflect. For the latter use the predicate
+for real codes of common strengthenings of $p,q$. It is
+projective in their codes, belongs to $\FamA$, and has the
+correct generic reading. The rest of the test is the iteration
+verification of Section~\ref{sec:fil}.
+
+For any dense $D_0\in K$ its real condition codes form a set
+$D\in\FamA$. The canonical $D^W$ still codes a dense set by
+$\HC$ absoluteness with that predicate. This interpreted dense
+set belongs to $L(D^W,\R^W)$, so $J$ meets it. Reflecting the
+existence of a real code from $D$ and a correct iteration to $a$
+shows $G\cap D_0\ne\varnothing$. This does not require the old
+conditions of $D_0$ to be dense in $W$.
+
+For each $\xi<\omega_1$ the existence of a filter member whose
+mark contains $\xi$ is also an existential test, in both worlds.
+Thus the union of the marks in $G$ is $a$. Use the almost-disjoint
+family definable from $a$ in Section~\ref{sec:fil}. Every old
+$b\subseteq\omega_1$ has a coding real for this family in $W$
+by $\MA$, and the existence of such a real reflects with $b$
+and the family as parameters. Since $K[G]$ contains $a$ and
+every ground real, it recovers each $b$. This gives capture
+directly from reflection.
+\end{proof}
+
+\begin{prop}[A filter alone]\label{prop:weak}
+Relative to the generic tameness hypothesis for the Chang
+model family below, together with two supercompacts and $\base$,
+the implication from the filter clause of
+\cite[Definition 5.5]{Viale} to the companion clause of Theorem 5.6
+fails even in both bounded languages. This holds with
+precipitousness and with full genericity over $K$.
+\end{prop}
+\begin{proof}
+Use $\FamA=\PP(\R)^{L(\mathrm{Ord}^{\omega})}$ and assume
+$\mathsf{MAX}$ for its defining formula as in the example
+after \cite[Definition 5.2]{Viale}. Force $\MM$ at the lower
+supercompact, preserving the higher one. In this world $U$
+choose a $\Pmax$-generic filter $G$ over $K=L(\FamA)$ as in
+Theorem~\ref{th:conflict}. Choose a Woodin $\delta$ strictly
+between the size of the continuum and a surviving supercompact.
+Such a choice is possible since Woodins are unbounded below
+a supercompact, by reflection, and the lower forcing has size
+below the higher supercompact. Force over $U$ with
+$\operatorname{Coll}(\omega_1,{<}\delta)$.
+
+In the resulting world $V$, $\NS$ is presaturated and hence
+precipitous by \cite[Fact 23]{Larson}. The higher supercompact
+and the tail of Woodins survive. Countable closure adds no
+countable sequences of ordinals, so the Chang model, $\FamA$,
+$K$, $\Pmax$ and the dense sets in $K$ are unchanged.
+$\mathsf{MAX}$ persists by its quantification over further
+extensions. Hence $G$ still meets every required dense set.
+But $V$ satisfies CH, since the old continuum has been collapsed
+to $\aleph_1$ and there are no new reals.
+
+In $V$, the set $t=\R^V$ belongs to $H$. Force $\MM$ again by
+SSP forcing at the surviving supercompact. In this extension
+$\exists r\,(r\in 2^\omega\land r\notin t)$ holds, since $t$
+still has size $\aleph_1$ and the continuum is $\aleph_2$.
+It fails in the ground. This contradicts reflection and hence
+companionship by Theorem~\ref{th:comp}. In particular the
+surviving generic cannot give capture in $V$.
+\end{proof}
+
+The proposition isolates a second obstruction even after
+simultaneous stationarity is named. The proof of
+Theorem~\ref{th:five} uses exactly the capture clause displayed
+in \cite[Theorem 5.5.3(1)]{Viale}. It makes no inference about
+the author's private intentions.
 
 
 \section{Lifting Sealing through the powerset of \texorpdfstring{$\omega_1$}{omega one}}
@@ -1650,10 +2053,40 @@ false on invalid inputs. Its theorem \texttt{Unary.counterexample}
 derives failure of both existential closure in models of the
 universal theory and model completeness from universal inclusion
 for restrictions and a countable disjoint positive family.
+\item \texttt{Maximality.lean} and \texttt{Comparison.lean}
+formalize existential tests on finite tuples, their complements,
+formula elimination, a diagram embedding into an ultrapower of a
+possibly different structure, and the reflection consequence of
+model completeness.
+\item \texttt{Corrected.lean} proves the logical equivalences
+of Theorem~\ref{th:comp} for a class of structures with common
+existential sentences and a distinguished extension with existential
+complements. Its theorem \texttt{corrected56} uses a decoding
+relation, the forcing truth lemma for that relation, expressibility
+of the code search and extraction of capture from reflection.
+Theorem~\ref{th:five} supplies these inputs on paper, taking
+canonical filters after the implication from arbitrary capture
+to CP. The type \texttt{Test} allows conjunction and disjunction
+of existential formulas, equivalent to existential prenex form
+in nonempty structures.
+\item \texttt{Capture.lean} proves the filter extraction in
+\texttt{reflect\_generic} and the resulting equivalence
+\texttt{corrected56\_filter}. The hypotheses give the extension
+filter, its coding property and common existential formulas for
+the individual events. The argument derives a ground filter,
+directedness, all dense requirements, agreement on the union of
+marks and coding of old subsets. The interpretation of these
+events, recovery in the generic extension and transfer of the
+forcing definitions are set-theoretic inputs.
+\item \texttt{Boundary.lean} checks why the bounded family
+predicate blocks the bad-member witness and why a ground set
+containing all reals obstructs model completeness when a
+comparison extension adds a real.
 \end{itemize}
 The formal statements are conditional on the stated realization
 or universal transfer hypotheses and the family data. Stationary
-splitting, the set-theoretic interpretation on $H$, the forcing
+splitting, the set-theoretic interpretation on $H$, the local comparisons,
+the generic-filter hypotheses, the forcing
 and iteration arguments, the relative consistency inputs and
 Proposition~\ref{prop:psi} are paper arguments. The Lean proofs
 introduce no additional axioms. The file \texttt{Audit.lean}
@@ -1692,8 +2125,8 @@ studies universal invariance and proposes model companionship
 \cite{Viale,VSurvey,Bourbaki}. The motivation by existential
 closure is prior work. The precise signature matters.
 Theorem~\ref{th:comp} proves a companion statement for the family
-predicate in the fixed ground vocabulary, using ordinary Sealing
-without assuming precipitousness in the ground. We do not identify
+predicate in the fixed ground vocabulary using local comparisons
+without assuming global Sealing or ground precipitousness. We do not identify
 the different hypotheses called Sealing or $\mathsf{MAX}$ in
 these sources.
 \item The closest result located for the negative theorem is
@@ -1743,6 +2176,16 @@ saturated ideals, and nonregular ultrafilters. I}, Ann. of Math.
 \bibitem{Kakuda} Y. Kakuda,
 \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/on-a-condition-for-cohen-extensions-which-preserve-precipitous-ideals/3EDBC76346A5079AEEFB753C73AD9829}{\emph{On a condition for Cohen extensions which preserve precipitous ideals}},
 J. Symbolic Logic \textbf{46} (1981), 296--300.
+\bibitem{Koellner} P. Koellner,
+\href{https://cpb-us-e1.wpmucdn.com/websites.harvard.edu/dist/f/94/files/2022/07/SL.pdf}{\emph{Strong logics of first and second order}},
+Theorem 2.11 (Woodin).
+\bibitem{LarsonHand} P. B. Larson,
+\href{https://paulblarson.github.io/pmhand.pdf}{\emph{Forcing over models of determinacy}},
+Handbook of Set Theory, manuscript of August 5, 2006,
+Lemmas 2.7--2.10 and Theorem 4.9.
+\bibitem{MuellerReport} S. M\"uller,
+\href{https://oa.tib.eu/renate/server/api/core/bitstreams/c9fee89b-4b9c-410d-be29-350e1a9ab305/content}{\emph{Generic absoluteness for Chang-type models of determinacy and LSA}},
+Oberwolfach Report 2/2025, p.~88.
 \bibitem{Larson}
 P. B. Larson,
 \href{https://paulblarson.github.io/appalachian-larson-pmax.pdf}{\emph{An introduction to $\Pmax$ forcing}},
@@ -1762,7 +2205,7 @@ Bull. Symbolic Logic \textbf{27} (2021), especially the introduction.
 \bibitem{Viale} M. Viale,
 \href{https://arxiv.org/abs/2109.02285v10}{\emph{Absolute model companionship, forcibility, and the continuum problem}},
 arXiv:2109.02285v10, 2022.
-\bibitem{VSurvey} M. Viale,
+\bibitem{VSurvey} G. Venturi and M. Viale,
 \href{https://arxiv.org/abs/2204.13756}{\emph{What model companionship can say about the continuum problem}},
 arXiv:2204.13756.
 \bibitem{Bourbaki} M. Viale,
